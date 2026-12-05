@@ -3,7 +3,13 @@
   
 <head>
   <meta charset="UTF-8">
-  <title>Life OS</title>
+  <title>Life OS — Your Personal Student Operating System</title>
+  <meta name="description" content="Bring your study sessions, JEE progress, habits, focus time and personal tracking into one free student workspace. Try Life OS.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Life OS — Your Personal Student Operating System">
+  <meta property="og:description" content="Eight practical tools. One focused workspace. Build better systems for learning and everyday progress.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://arnavl2209-netizen.github.io/life-os/">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#c9a84c">
   <meta name="mobile-web-app-capable" content="yes">
@@ -110,7 +116,7 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 620px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 40px 20px 60px;
       opacity: 0;
@@ -121,7 +127,7 @@
     .greeting { text-align: center; margin-bottom: 8px; }
     .greeting-text { font-size: 0.85rem; color: #555; letter-spacing: 1px; }
     .greeting-time { font-size: 0.78rem; color: #333; margin-top: 4px; }
-    .hero { text-align: center; margin-bottom: 32px; margin-top: 16px; }
+    .hero { text-align: center; margin-bottom: 44px; margin-top: 26px; padding: 30px 0 12px; }
     .hero-tag {
       display: inline-flex;
       align-items: center;
@@ -150,7 +156,53 @@
       background-clip: text;
     }
     .os { color: #ffffff; margin-left: 12px; }
-    .hero-sub { font-size: 0.92rem; color: #444; line-height: 1.7; margin-bottom: 10px; }
+    .hero-sub { font-size: clamp(1rem, 2.5vw, 1.15rem); color: #aaa; line-height: 1.8; margin: 0 auto 24px; max-width: 580px; }
+    .hero-name { font-size: 0.76rem; color: #555; font-weight: 500; }
+    .hero-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin: 26px 0 18px; }
+    .btn-primary,.btn-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:12px; text-decoration:none; font-size:.88rem; font-weight:800; transition:transform .2s,border-color .2s,background .2s; }
+    .btn-primary { background:#c9a84c; color:#090909; border:1px solid #c9a84c; }
+    .btn-primary:hover { transform:translateY(-2px); background:#e8c96a; }
+    .btn-secondary { color:#eee; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.13); }
+    .btn-secondary:hover { border-color:rgba(201,168,76,.5); transform:translateY(-2px); }
+    .section { margin:54px 0; }
+    .section-kicker { color:#c9a84c; font-size:.7rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+    .section-heading { font-size:clamp(1.5rem,4vw,2.1rem); letter-spacing:-.7px; margin-bottom:10px; color:#f4f4f4; }
+    .section-copy { color:#777; line-height:1.75; font-size:.9rem; max-width:650px; }
+    .value-panel { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:26px 0 0; }
+    .value-item { background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.07); border-radius:15px; padding:18px; }
+    .value-icon { font-size:1.25rem; margin-bottom:12px; }
+    .value-title { color:#eee; font-size:.9rem; font-weight:750; margin-bottom:6px; }
+    .value-copy { color:#777; font-size:.78rem; line-height:1.65; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:16px; margin:54px 0 18px; }
+    .section-head .section-copy { max-width:420px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .card { min-width:0; padding:20px; align-items:flex-start; }
+    .card-body { min-width:0; }
+    .card-desc { color:#777; }
+    .card-arrow { margin-left:auto; padding-top:10px; }
+    .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:22px; }
+    .step { border-left:2px solid rgba(201,168,76,.5); padding:4px 16px 8px; }
+    .step-num { color:#c9a84c; font-size:.72rem; font-weight:800; letter-spacing:1px; margin-bottom:10px; }
+    .step-title { font-weight:750; color:#eee; font-size:.9rem; margin-bottom:6px; }
+    .step-copy { color:#777; font-size:.8rem; line-height:1.65; }
+    .faq { border-top:1px solid rgba(255,255,255,.08); }
+    .faq details { padding:17px 2px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .faq summary { cursor:pointer; color:#eee; font-size:.88rem; font-weight:700; }
+    .faq p { color:#888; font-size:.82rem; line-height:1.7; padding:12px 22px 0 0; }
+    .closing { text-align:center; padding:34px 20px; margin:48px 0 10px; border:1px solid rgba(201,168,76,.18); border-radius:20px; background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(255,255,255,.015)); }
+    .closing p { color:#888; line-height:1.7; margin:10px auto 20px; max-width:500px; font-size:.88rem; }
+    .trust-note { text-align:center; color:#666; font-size:.75rem; line-height:1.7; margin:24px auto 0; max-width:680px; }
+    @media (max-width:650px) {
+      .container { padding:24px 16px 42px; }
+      .hero { margin-top:12px; padding-top:18px; }
+      .value-panel,.steps { grid-template-columns:1fr; }
+      .grid { grid-template-columns:1fr; }
+      .section { margin:42px 0; }
+      .section-head { display:block; margin-top:42px; }
+      .section-head .section-copy { margin-top:8px; }
+      .stats-bar { gap:34px; }
+      .card { padding:16px; }
+    }
     .hero-name { font-size: 0.78rem; color: #2a2a2a; font-weight: 500; }
     .hero-name span { color: #c9a84c; font-weight: 600; }
     .dashboard {
@@ -362,8 +414,12 @@
   <div class="hero">
     <div class="hero-tag">⚡ Personal Operating System</div>
     <h1><span class="life">LIFE</span><span class="os">OS</span></h1>
-    <p class="hero-sub">A self-operating system for students<br>who think in systems, not hours.</p>
-    <p class="hero-name">Built by <span>Arnav</span> · 17 · India</p>
+    <p class="hero-sub">Your study sessions, JEE progress, habits and focus time — organised in one practical workspace built for students.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#tools">Explore the tools <span aria-hidden="true">&nbsp;→</span></a>
+      <a class="btn-secondary" href="#how-it-works">How it works</a>
+    </div>
+    <p class="hero-name">A student-built workspace for intentional progress.</p>
   </div>
 
   <div class="dashboard" id="dashboard">
@@ -392,16 +448,26 @@
   </div>
 
   <div class="stats-bar" id="statsBar">
-    <div class="stat">
-      <div class="stat-num">8</div>
-      <div class="stat-label">Features</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">100+</div>
-      <div class="stat-label">Commits</div>
-    </div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Useful tools</div></div>
+    <div class="stat"><div class="stat-num">1</div><div class="stat-label">Workspace</div></div>
+    <div class="stat"><div class="stat-num">Free</div><div class="stat-label">To get started</div></div>
   </div>
 
+  <section class="section" aria-labelledby="why-lifeos">
+    <div class="section-kicker">Less fragmentation. More clarity.</div>
+    <h2 class="section-heading" id="why-lifeos">A calmer way to stay on top of student life.</h2>
+    <p class="section-copy">When your notes, study plans, habits and progress live in different places, it gets harder to see the bigger picture. Life OS brings everyday tracking tools together so you can focus on the work that matters.</p>
+    <div class="value-panel">
+      <article class="value-item"><div class="value-icon">🧠</div><h3 class="value-title">Understand your learning</h3><p class="value-copy">Reflect on how well you can explain, reason through and apply what you study.</p></article>
+      <article class="value-item"><div class="value-icon">📍</div><h3 class="value-title">See your progress</h3><p class="value-copy">Record practice, spot topics that need attention and review your consistency.</p></article>
+      <article class="value-item"><div class="value-icon">⚙️</div><h3 class="value-title">Build repeatable systems</h3><p class="value-copy">Bring focus sessions, habits, planning and reflection into one routine.</p></article>
+    </div>
+  </section>
+
+  <div class="section-head" id="tools">
+    <div><div class="section-kicker">Inside Life OS</div><h2 class="section-heading">Eight tools. One workspace.</h2></div>
+    <p class="section-copy">Open the tool you need, record what matters, and return to your dashboard.</p>
+  </div>
   <div class="grid">
     <a href="Study-tracker/index.html" class="card" id="card0">
       <div class="card-icon icon-study">📚</div>
@@ -484,6 +550,36 @@
     </a>
   </div>
 
+<section class="section" id="how-it-works">
+    <div class="section-kicker">Get started in minutes</div>
+    <h2 class="section-heading">A simple loop you can repeat.</h2>
+    <p class="section-copy">You don't need a complicated setup. Start with one tool and add more as your routine takes shape.</p>
+    <div class="steps">
+      <article class="step"><div class="step-num">01 / OPEN</div><h3 class="step-title">Choose a tool</h3><p class="step-copy">Start with your study tracker, focus timer, JEE tracker or any tool that solves today's need.</p></article>
+      <article class="step"><div class="step-num">02 / RECORD</div><h3 class="step-title">Log real activity</h3><p class="step-copy">Capture sessions and reflections as you go. Keep entries useful and honest.</p></article>
+      <article class="step"><div class="step-num">03 / REVIEW</div><h3 class="step-title">Use what you learn</h3><p class="step-copy">Check your patterns, identify what needs attention and decide your next small step.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-kicker">Good to know</div>
+    <h2 class="section-heading">Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Is Life OS free to use?</summary><p>Yes. You can explore and use the tools currently available on the site for free. There is no checkout or paid plan on this page.</p></details>
+      <details><summary>Do I need to install anything?</summary><p>No installation is required to use the website. On supported browsers and devices, you may also be able to add it to your home screen.</p></details>
+      <details><summary>Will my data sync between devices?</summary><p>Life OS is a browser-based project. Do not assume your entries sync between devices or browsers; keep your own backup of important information.</p></details>
+      <details><summary>Who is it designed for?</summary><p>It is built with students in mind, especially anyone who wants a practical way to track studying, exam preparation, habits and focus.</p></details>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="section-kicker">Start where you are</div>
+    <h2 class="section-heading">Make progress visible.</h2>
+    <p>Pick one tool, use it consistently, and let your own data help guide the next step.</p>
+    <a class="btn-primary" href="#tools">Explore Life OS <span aria-hidden="true">&nbsp;→</span></a>
+  </section>
+  <p class="trust-note">Life OS is an independent student project. It is a personal tracking workspace, not an official exam-preparation service. Keep backups of information you cannot afford to lose.</p>
+
   <div class="footer" id="footer">
     <p>Life OS · HTML · CSS · JavaScript · <span>github.com/arnavl2209-netizen</span></p>
   </div>
@@ -516,7 +612,7 @@ window.onload = function() {
       document.getElementById('footer').classList.add('show');
     }, 1100);
 
-  }, 2500);
+  }, 650);
 
   var canvas = document.getElementById('canvas');
   var ctx = canvas.getContext('2d');
@@ -575,6 +671,12 @@ var today     = new Date().toDateString();
 var pomoToday = JSON.parse(localStorage.getItem('pomo_today'))   || { date:'', count:0 };
 var todayLog  = JSON.parse(localStorage.getItem('lifeos_today')) || { date:'', done:[] };
 var jeeData   = JSON.parse(localStorage.getItem('lifeos_jee'))   || [];
+if (!(pomoToday.date === today && pomoToday.count > 0) &&
+    !(todayLog.date === today && todayLog.done.length > 0) &&
+    jeeData.length === 0 &&
+    !(JSON.parse(localStorage.getItem('lifeOS_entries')) || []).length) {
+  document.getElementById('dashboard').style.display = 'none';
+}
 
 document.getElementById('dashPomodoro').textContent = pomoToday.date === today ? pomoToday.count : 0;
 document.getElementById('dashHabits').textContent   = todayLog.date === today  ? todayLog.done.length : 0;
