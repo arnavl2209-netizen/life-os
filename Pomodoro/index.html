@@ -163,6 +163,7 @@
     .modal button:hover { background: #e0c068; }
     .skip-log { background: none !important; color: #444 !important; font-weight: normal !important; font-size: 0.82rem !important; padding: 6px !important; margin: 0 !important; }
   </style>
+  <link rel="stylesheet" href="../tool-theme.css">
 </head>
 <body>
 
@@ -504,6 +505,24 @@ function renderLog() {
 }
 
 function renderAll() { renderTimer(); renderDots(); renderStats(); renderLog(); }
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('a.back,a[href="../index.html"]').forEach(function(link){
+    link.addEventListener('click',function(event){
+      if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||reduce)return;
+      event.preventDefault();
+      var overlay=document.createElement('div');
+      overlay.className='page-transition';
+      overlay.setAttribute('aria-hidden','true');
+      overlay.innerHTML='<span>⚡</span>';
+      document.body.appendChild(overlay);
+      requestAnimationFrame(function(){overlay.classList.add('active');});
+      window.setTimeout(function(){window.location.href=link.href;},240);
+    });
+  });
+})();
 </script>
 </body>
 </html>
