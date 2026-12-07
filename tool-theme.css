@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 /* Shared premium visual system for Life OS tool pages */
 :root{color-scheme:dark;--life-gold:#c9a84c;--life-gold-light:#e8c96a;--life-panel:rgba(255,255,255,.027);--life-line:rgba(255,255,255,.08)}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -8,8 +9,8 @@ body:before{content:"";position:fixed;z-index:0;pointer-events:none;inset:0;back
 body{padding:28px 24px!important}
 .card{background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.018))!important;border:1px solid var(--life-line)!important;border-radius:20px!important;box-shadow:0 18px 60px rgba(0,0,0,.24);backdrop-filter:blur(12px)}
 .header{margin-bottom:28px!important}
-.back{display:inline-flex!important;align-items:center;gap:8px;color:#aaa!important;font-size:.78rem!important;font-weight:650;text-decoration:none!important;margin-bottom:18px!important;transition:color .2s,transform .2s}
-.back:hover{color:var(--life-gold-light)!important;transform:translateX(-3px)}
+a.back{display:inline-flex!important;align-items:center;gap:8px;color:#aaa!important;font-size:.78rem!important;font-weight:650;text-decoration:none!important;margin-bottom:18px!important;transition:color .2s,transform .2s}
+a.back:hover{color:var(--life-gold-light)!important;transform:translateX(-3px)}
 h1{color:#f5f2e9!important;font-size:clamp(2rem,5vw,3rem)!important;font-weight:850!important;letter-spacing:-1.5px!important;line-height:1.1;margin:0 0 9px!important}
 h1::first-letter{color:var(--life-gold)}
 .subtitle,body>p{color:#888!important;font-size:.88rem!important;line-height:1.7}
@@ -31,3 +32,21 @@ button:not(.mode-btn):not(.ctrl-btn):not(.start-btn):not(.sub-btn):not(.currency
 .page-loader .loader-bolt{color:var(--life-gold);text-shadow:0 0 24px rgba(201,168,76,.4)}
 @media(max-width:700px){body{padding:18px 13px!important}.container{max-width:100%!important}.card{padding:22px 18px!important}.stats-row{gap:8px}.stat-card,.stat-box{padding:12px 9px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Tool-specific finishing details */
+.field{margin-bottom:20px}
+textarea{line-height:1.65;resize:vertical}
+.rating-btns .rate-btn{border-radius:10px!important}
+.mode-btn,.sub-btn,.currency-btn{border:1px solid rgba(255,255,255,.12)!important;background:rgba(255,255,255,.025)!important;color:#999!important}
+.mode-btn.active,.sub-btn.active,.currency-btn.active{background:linear-gradient(110deg,#c9a84c,#e3c66d)!important;border-color:#c9a84c!important;color:#090909!important;font-weight:800}
+.start-btn,.add-btn,.add-card .add-btn,.save-button,.modal-save{background:linear-gradient(110deg,#c9a84c,#e3c66d)!important;color:#080808!important;border:1px solid #c9a84c!important;font-weight:800!important;box-shadow:0 6px 20px rgba(201,168,76,.1)}
+.timer-display{font-family:'Inter',sans-serif!important;font-weight:300!important;letter-spacing:1px!important;font-size:clamp(3.8rem,10vw,5.3rem)!important}
+.chart-card h2,.settings-card h2,.log-card h2,.add-card h2,.breakdown-card h2,.cards-list h2{color:#d9c99b!important;font-size:.78rem!important;letter-spacing:1.4px!important}
+.progress-fill,.goal-fill,.budget-fill,.savings-fill{background:linear-gradient(90deg,#b99238,#f0d47c)!important}
+.habit-card.done{background:rgba(201,168,76,.07)!important}
+.habit-check{border-color:rgba(201,168,76,.45)!important}
+.habit-card.done .habit-check{background:var(--life-gold)!important;border-color:var(--life-gold)!important}
+.page-transition{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;background:#060606;opacity:0;pointer-events:none;transition:opacity .22s ease}
+.page-transition.active{opacity:1}
+.page-transition span{font-size:2.2rem;color:var(--life-gold);text-shadow:0 0 26px rgba(201,168,76,.45);animation:lifeBolt .25s ease both}
+@keyframes lifeBolt{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1.1)}}
