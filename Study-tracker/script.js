@@ -27,6 +27,7 @@ function save() {
 function del(id) {
   entries = entries.filter(function(e){ return e.id !== id; });
   localStorage.setItem('lifeos', JSON.stringify(entries));
+  localStorage.setItem('lifeOS_entries', JSON.stringify(entries));
   render();
 }
 
