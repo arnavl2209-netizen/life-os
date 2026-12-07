@@ -1,5 +1,5 @@
 // Pull data from localStorage
-var studyEntries   = JSON.parse(localStorage.getItem('lifeOS_entries'))  || [];
+var studyEntries   = JSON.parse(localStorage.getItem('lifeos') || localStorage.getItem('lifeOS_entries') || '[]');
 var jeeEntries     = JSON.parse(localStorage.getItem('lifeos_jee'))      || [];
 var habitData      = JSON.parse(localStorage.getItem('lifeos_habits'))   || [];
 var journalEntries = JSON.parse(localStorage.getItem('lifeos_journal'))  || [];

@@ -1,10 +1,11 @@
 
-var entries = JSON.parse(localStorage.getItem('lifeos')) || [];
+var entries = JSON.parse(localStorage.getItem('lifeos') || localStorage.getItem('lifeOS_entries') || '[]');
+var messageTimer;
 render();
 
 function save() {
   var topic = document.getElementById('topic').value.trim();
-  if (!topic) { alert('Enter a topic name first.'); return; }
+  if (!topic) { showMessage('Add a topic name before saving.'); document.getElementById('topic').focus(); return; }
 
   var e = {
     id:      Date.now(),
@@ -17,14 +18,35 @@ function save() {
 
   entries.push(e);
   localStorage.setItem('lifeos', JSON.stringify(entries));
+  localStorage.setItem('lifeOS_entries', JSON.stringify(entries));
   render();
   reset();
+  showMessage('Entry saved successfully.');
 }
 
 function del(id) {
   entries = entries.filter(function(e){ return e.id !== id; });
   localStorage.setItem('lifeos', JSON.stringify(entries));
+  localStorage.setItem('lifeOS_entries', JSON.stringify(entries));
   render();
+}
+
+function updateScore(index, value) {
+  document.getElementById('v' + index).textContent = value;
+}
+
+function showMessage(text) {
+  var el = document.getElementById('formMessage');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(function() { el.classList.remove('show'); }, 2600);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"]/g, function(ch) {
+    return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[ch];
+  });
 }
 
 function render() {
@@ -46,7 +68,7 @@ function render() {
     var div = document.createElement('div');
     div.className = 'entry';
     div.innerHTML =
-      '<div class="entry-name">' + e.topic +
+      '<div class="entry-name">' + escapeHTML(e.topic) +
         ' <span style="color:#555;font-size:0.75rem;font-weight:normal">· ' + e.time + '</span></div>' +
       '<div class="scores">' +
         'Explain <b>' + e.explain + '/5</b> &nbsp; ' +
