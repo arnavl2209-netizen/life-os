@@ -20,6 +20,54 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* LUMA — liquid-glass companion */
+    .luma-orb{--orb-size:clamp(118px,22vw,190px);width:var(--orb-size);height:var(--orb-size);position:relative;flex:0 0 auto;border-radius:50%;isolation:isolate;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.78) 0 2%,rgba(255,255,255,.16) 8%,transparent 24%),radial-gradient(circle at 52% 57%,#fff2bf 0,rgba(255,190,65,.95) 9%,rgba(227,143,24,.62) 23%,rgba(90,48,12,.3) 43%,rgba(15,13,10,.88) 66%);box-shadow:inset -12px -16px 28px rgba(0,0,0,.65),inset 8px 7px 18px rgba(255,255,255,.24),0 0 24px rgba(232,172,55,.28),0 0 70px rgba(201,168,76,.16);border:1px solid rgba(255,231,174,.48);animation:lumaFloat 5s ease-in-out infinite}
+    .luma-orb:before{content:"";position:absolute;inset:7%;border-radius:50%;background:conic-gradient(from 205deg,transparent 0 17%,rgba(255,202,92,.06) 24%,rgba(255,225,160,.9) 34%,rgba(255,173,47,.3) 42%,transparent 53% 68%,rgba(255,245,213,.7) 76%,transparent 86%);filter:blur(2px);mix-blend-mode:screen;animation:lumaFlow 9s linear infinite}
+    .luma-orb:after{content:"";position:absolute;inset:3%;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:linear-gradient(132deg,rgba(255,255,255,.24),transparent 24% 66%,rgba(255,206,111,.16));box-shadow:inset 5px 4px 12px rgba(255,255,255,.16),inset -8px -10px 18px rgba(0,0,0,.55)}
+    .luma-orb .luma-core{position:absolute;z-index:-1;left:31%;top:34%;width:38%;height:34%;border-radius:50%;background:#ffd36b;filter:blur(15px);box-shadow:0 0 35px 18px rgba(255,174,43,.5)}
+    .luma-orb.small{--orb-size:48px;box-shadow:inset -5px -6px 12px rgba(0,0,0,.6),inset 4px 3px 8px rgba(255,255,255,.22),0 0 14px rgba(232,172,55,.25)}
+    .luma-orb.small:before{filter:blur(1px)}
+    @keyframes lumaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes lumaFlow{to{transform:rotate(360deg)}}
+    .luma-hero{display:flex;justify-content:center;margin:0 auto 18px}
+    .hero .hero-tag{margin-bottom:16px}
+    .hero .luma-orb{--orb-size:clamp(132px,25vw,205px);margin-bottom:8px}
+    .luma-explore{margin:0 auto 12px;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(201,168,76,.42);border-radius:999px;padding:11px 18px;background:rgba(201,168,76,.08);color:#e8c96a;font-size:.84rem;font-weight:700;cursor:pointer}
+    .luma-explore:hover{background:rgba(201,168,76,.15);border-color:#c9a84c}
+    .luma-launcher{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;border:1px solid rgba(201,168,76,.32);border-radius:999px;padding:8px 14px 8px 8px;background:rgba(15,15,15,.9);backdrop-filter:blur(14px);color:#f2e6c8;box-shadow:0 8px 32px rgba(0,0,0,.4);cursor:pointer}
+    .luma-launcher span{font-size:.8rem;font-weight:700}
+    .luma-panel{position:fixed;right:20px;bottom:84px;z-index:51;width:min(330px,calc(100vw - 32px));padding:18px;border:1px solid rgba(201,168,76,.28);border-radius:18px;background:rgba(16,16,16,.96);backdrop-filter:blur(18px);box-shadow:0 18px 55px rgba(0,0,0,.55);display:none}
+    .luma-panel.open{display:block;animation:panelIn .22s ease}
+    @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .luma-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .luma-panel-head strong{color:#e8c96a;font-size:.9rem}
+    .luma-panel p{color:#aaa;font-size:.82rem;line-height:1.65;margin-bottom:12px}
+    .luma-panel button{border:1px solid rgba(201,168,76,.32);border-radius:10px;background:rgba(201,168,76,.1);color:#e8c96a;padding:9px 12px;cursor:pointer;font-weight:700}
+    .luma-modal{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+    .luma-modal.open{display:flex}
+    .luma-dialog{width:min(650px,100%);max-height:min(88vh,760px);overflow:auto;background:linear-gradient(145deg,#171613,#090909 65%);border:1px solid rgba(201,168,76,.28);border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 25px 90px rgba(0,0,0,.7);position:relative}
+    .luma-close{position:absolute;right:16px;top:14px;border:0;background:transparent;color:#888;font-size:1.4rem;cursor:pointer;padding:6px}
+    .luma-dialog-top{display:flex;align-items:center;gap:18px;margin:8px 28px 22px 0}
+    .luma-dialog-top .luma-orb{--orb-size:86px}
+    .luma-eyebrow{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:#c9a84c;font-weight:800;margin-bottom:7px}
+    .luma-dialog h2{font-size:clamp(1.35rem,4vw,1.9rem);color:#f5f0e5;margin-bottom:9px;letter-spacing:-.5px}
+    .luma-dialog-copy{color:#aaa;line-height:1.7;font-size:.9rem}
+    .luma-demo{margin:20px 0;padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:rgba(255,255,255,.025)}
+    .luma-demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .luma-demo-stat{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.12);border-radius:11px;padding:12px;text-align:center}
+    .luma-demo-stat b{display:block;color:#e8c96a;font-size:1.2rem;margin-bottom:4px}
+    .luma-demo-stat span{color:#888;font-size:.68rem}
+    .luma-demo-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+    .luma-demo-actions button,.luma-nav button{border:1px solid rgba(201,168,76,.35);border-radius:10px;padding:10px 14px;background:rgba(201,168,76,.1);color:#e8c96a;font-weight:700;cursor:pointer}
+    .luma-progress{height:4px;border-radius:9px;background:#292929;overflow:hidden;margin:18px 0 14px}
+    .luma-progress span{height:100%;display:block;background:linear-gradient(90deg,#c9a84c,#f6d982);transition:width .25s}
+    .luma-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .luma-nav .muted{color:#777;font-size:.76rem}
+    .luma-nav .primary{background:#c9a84c;color:#080808;border-color:#c9a84c}
+    @media(max-width:560px){.luma-dialog-top{align-items:flex-start}.luma-dialog-top .luma-orb{--orb-size:64px}.luma-demo-grid{grid-template-columns:1fr 1fr}.luma-launcher{right:12px;bottom:12px}.luma-panel{right:12px;bottom:76px}}
+    @media(prefers-reduced-motion:reduce){.luma-orb,.luma-orb:before{animation:none!important}.luma-panel.open{animation:none}}
+
     body {
       background: #060606;
       color: #f0f0f0;
@@ -393,7 +441,7 @@
 <body>
 
 <div id="splash">
-  <div class="splash-bolt">⚡</div>
+  <div class="luma-orb" aria-hidden="true"><span class="luma-core"></span></div>
   <div class="splash-title">
     <span class="s-life">LIFE</span><span class="s-os">OS</span>
   </div>
@@ -402,6 +450,28 @@
 </div>
 
 <canvas id="canvas"></canvas>
+
+<div class="luma-modal" id="lumaModal" role="dialog" aria-modal="true" aria-labelledby="lumaTitle">
+  <div class="luma-dialog">
+    <button class="luma-close" id="lumaClose" type="button" aria-label="Close tour">×</button>
+    <div class="luma-dialog-top">
+      <div class="luma-orb" aria-hidden="true"><span class="luma-core"></span></div>
+      <div><div class="luma-eyebrow" id="lumaEyebrow">LUMA · YOUR GUIDE</div><h2 id="lumaTitle">Welcome to Life OS.</h2><p class="luma-dialog-copy" id="lumaCopy">I'll show you around your student workspace. You can skip the tour at any time.</p></div>
+    </div>
+    <div class="luma-demo" id="lumaDemo"></div>
+    <div class="luma-progress"><span id="lumaProgress" style="width:20%"></span></div>
+    <div class="luma-nav"><span class="muted" id="lumaStepLabel">Step 1 of 5</span><div style="display:flex;gap:8px"><button id="lumaSkip" type="button">Skip</button><button class="primary" id="lumaNext" type="button">Next →</button></div></div>
+  </div>
+</div>
+<button class="luma-launcher" id="lumaLauncher" type="button" aria-expanded="false" aria-controls="lumaPanel">
+  <span class="luma-orb small" aria-hidden="true"><span class="luma-core"></span></span><span>Ask LUMA</span>
+</button>
+<div class="luma-panel" id="lumaPanel" role="region" aria-label="LUMA guide">
+  <div class="luma-panel-head"><span class="luma-orb small" aria-hidden="true"><span class="luma-core"></span></span><strong>LUMA · Life OS Guide</strong></div>
+  <p id="lumaPanelText">Need a hand? I can show you around the eight tools and explain how to get started.</p>
+  <button id="lumaReplay" type="button">Start interactive tour</button>
+</div>
+
 <div class="bg-glow"></div>
 
 <div class="container" id="mainContent">
@@ -412,9 +482,11 @@
   </div>
 
   <div class="hero">
-    <div class="hero-tag">⚡ Personal Operating System</div>
+    <div class="hero-tag">Personal Operating System</div>
+    <div class="luma-hero" aria-hidden="true"><div class="luma-orb"><span class="luma-core"></span></div></div>
     <h1><span class="life">LIFE</span><span class="os">OS</span></h1>
     <p class="hero-sub">Your study sessions, JEE progress, habits and focus time — organised in one practical workspace built for students.</p>
+    <button class="luma-explore" id="lumaExploreBtn" type="button"><span class="luma-orb small" aria-hidden="true"><span class="luma-core"></span></span> Explore Life OS interactively <span aria-hidden="true">→</span></button>
     <div class="hero-actions">
       <a class="btn-primary" href="#tools">Explore the tools <span aria-hidden="true">&nbsp;→</span></a>
       <a class="btn-secondary" href="#how-it-works">How it works</a>
@@ -735,6 +807,52 @@ buildRecommendations();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/life-os/sw.js');
 }
+
+/* LUMA interactive onboarding — sample-only tour; no student records are changed. */
+(function(){
+  var modal=document.getElementById('lumaModal'), step=0, demoCount=0;
+  var titles=[
+    ['Meet LUMA','Hi, I’m LUMA. I’ll help you discover Life OS and find the tools that fit your routine.'],
+    ['Your workspace','Life OS brings eight practical tools together. Start with one; add others only when they help.'],
+    ['Try a study session','Here is a safe sample interaction. It changes only this demo, not your real study records.'],
+    ['Understand your progress','The dashboard and analytics help you review patterns. These numbers are fictional examples.'],
+    ['Make it yours','That’s the tour. Open any tool and start building a workflow that works for you.']
+  ];
+  var demos=[
+    '<div class="luma-eyebrow">A QUICK INTRODUCTION</div><p class="luma-dialog-copy">Plan your work, record real activity and review what you learn. LUMA is a guide here—not an AI assistant yet.</p>',
+    '<div class="luma-demo-grid"><div class="luma-demo-stat"><b>📚</b><span>Study Tracker</span></div><div class="luma-demo-stat"><b>📊</b><span>JEE Progress</span></div><div class="luma-demo-stat"><b>🔥</b><span>Habit Tracker</span></div><div class="luma-demo-stat"><b>⏱</b><span>Pomodoro</span></div><div class="luma-demo-stat"><b>🃏</b><span>Flashcards</span></div><div class="luma-demo-stat"><b>＋3</b><span>More tools</span></div></div>',
+    '<div class="luma-eyebrow">SAMPLE STUDY SESSION</div><p class="luma-dialog-copy">Imagine you completed a 25-minute session. Try the demo button to record a sample completion.</p><div class="luma-demo-grid"><div class="luma-demo-stat"><b id="lumaDemoCount">0</b><span>Sample sessions</span></div><div class="luma-demo-stat"><b>25 min</b><span>Session length</span></div></div><div class="luma-demo-actions"><button id="lumaDemoAdd" type="button">＋ Complete sample session</button><button id="lumaDemoReset" type="button">Reset demo</button></div>',
+    '<div class="luma-eyebrow">ILLUSTRATIVE DATA ONLY</div><div class="luma-demo-grid"><div class="luma-demo-stat"><b>6.5h</b><span>Study time</span></div><div class="luma-demo-stat"><b>82%</b><span>Practice accuracy</span></div><div class="luma-demo-stat"><b>4/5</b><span>Habits completed</span></div></div><p class="luma-dialog-copy" style="margin-top:12px">Your own dashboard reflects the records you enter. These example values are not predictions or recommendations.</p>',
+    '<div class="luma-eyebrow">YOU’RE READY</div><p class="luma-dialog-copy">Choose a tool, explore at your own pace and keep your important data backed up. You can replay this tour whenever you like.</p><div class="luma-demo-actions"><a class="btn-primary" href="#tools" id="lumaGoTools" style="text-decoration:none">Explore the tools →</a></div>'
+  ];
+  function render(){
+    document.getElementById('lumaTitle').textContent=titles[step][0];
+    document.getElementById('lumaCopy').textContent=titles[step][1];
+    document.getElementById('lumaDemo').innerHTML=demos[step];
+    document.getElementById('lumaProgress').style.width=((step+1)*20)+'%';
+    document.getElementById('lumaStepLabel').textContent='Step '+(step+1)+' of 5';
+    document.getElementById('lumaNext').textContent=step===4?'Finish ✓':'Next →';
+    document.getElementById('lumaSkip').style.display=step===4?'none':'inline-block';
+    var add=document.getElementById('lumaDemoAdd'), reset=document.getElementById('lumaDemoReset');
+    if(add)add.addEventListener('click',function(){demoCount++;document.getElementById('lumaDemoCount').textContent=demoCount;});
+    if(reset)reset.addEventListener('click',function(){demoCount=0;document.getElementById('lumaDemoCount').textContent=demoCount;});
+    var go=document.getElementById('lumaGoTools'); if(go)go.addEventListener('click',closeTour);
+  }
+  function openTour(){step=0;render();modal.classList.add('open');document.body.style.overflow='hidden';}
+  function closeTour(){modal.classList.remove('open');document.body.style.overflow='';try{localStorage.setItem('lifeos_luma_tour_seen','1');}catch(e){}}
+  document.getElementById('lumaExploreBtn').addEventListener('click',openTour);
+  document.getElementById('lumaReplay').addEventListener('click',function(){document.getElementById('lumaPanel').classList.remove('open');document.getElementById('lumaLauncher').setAttribute('aria-expanded','false');openTour();});
+  document.getElementById('lumaNext').addEventListener('click',function(){if(step<4){step++;render();}else closeTour();});
+  document.getElementById('lumaSkip').addEventListener('click',closeTour);
+  document.getElementById('lumaClose').addEventListener('click',closeTour);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeTour();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeTour();});
+  var launcher=document.getElementById('lumaLauncher'), panel=document.getElementById('lumaPanel');
+  launcher.addEventListener('click',function(){var open=panel.classList.toggle('open');launcher.setAttribute('aria-expanded',open?'true':'false');});
+  document.getElementById('lumaPanelText').textContent='I can guide you through the tools and show you how this workspace is organised. Automated AI analysis is not available yet.';
+  try{if(!localStorage.getItem('lifeos_luma_tour_seen'))setTimeout(openTour,1500);}catch(e){}
+})();
+
 </script>
 </body>
 </html>
