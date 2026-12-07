@@ -6,7 +6,7 @@ var FOLDERS = [
 ];
 var CHART = 'https://cdn.jsdelivr.net/npm/chart.js';
 
-var FILES = [BASE, BASE + 'index.html'];
+var FILES = [BASE, BASE + 'index.html', BASE + 'tool-theme.css'];
 FOLDERS.forEach(function(f) {
   FILES.push(BASE + f + '/index.html');
   FILES.push(BASE + f + '/style.css');
