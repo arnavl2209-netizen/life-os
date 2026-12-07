@@ -441,7 +441,7 @@
 <body>
 
 <div id="splash">
-  <div class="luma-orb" aria-hidden="true"><span class="luma-core"></span></div>
+  <div class="splash-bolt">⚡</div>
   <div class="splash-title">
     <span class="s-life">LIFE</span><span class="s-os">OS</span>
   </div>
@@ -483,10 +483,8 @@
 
   <div class="hero">
     <div class="hero-tag">Personal Operating System</div>
-    <div class="luma-hero" aria-hidden="true"><div class="luma-orb"><span class="luma-core"></span></div></div>
     <h1><span class="life">LIFE</span><span class="os">OS</span></h1>
     <p class="hero-sub">Your study sessions, JEE progress, habits and focus time — organised in one practical workspace built for students.</p>
-    <button class="luma-explore" id="lumaExploreBtn" type="button"><span class="luma-orb small" aria-hidden="true"><span class="luma-core"></span></span> Explore Life OS interactively <span aria-hidden="true">→</span></button>
     <div class="hero-actions">
       <a class="btn-primary" href="#tools">Explore the tools <span aria-hidden="true">&nbsp;→</span></a>
       <a class="btn-secondary" href="#how-it-works">How it works</a>
@@ -840,7 +838,6 @@ if ('serviceWorker' in navigator) {
   }
   function openTour(){step=0;render();modal.classList.add('open');document.body.style.overflow='hidden';}
   function closeTour(){modal.classList.remove('open');document.body.style.overflow='';try{localStorage.setItem('lifeos_luma_tour_seen','1');}catch(e){}}
-  document.getElementById('lumaExploreBtn').addEventListener('click',openTour);
   document.getElementById('lumaReplay').addEventListener('click',function(){document.getElementById('lumaPanel').classList.remove('open');document.getElementById('lumaLauncher').setAttribute('aria-expanded','false');openTour();});
   document.getElementById('lumaNext').addEventListener('click',function(){if(step<4){step++;render();}else closeTour();});
   document.getElementById('lumaSkip').addEventListener('click',closeTour);
@@ -850,7 +847,6 @@ if ('serviceWorker' in navigator) {
   var launcher=document.getElementById('lumaLauncher'), panel=document.getElementById('lumaPanel');
   launcher.addEventListener('click',function(){var open=panel.classList.toggle('open');launcher.setAttribute('aria-expanded',open?'true':'false');});
   document.getElementById('lumaPanelText').textContent='I can guide you through the tools and show you how this workspace is organised. Automated AI analysis is not available yet.';
-  try{if(!localStorage.getItem('lifeos_luma_tour_seen'))setTimeout(openTour,1500);}catch(e){}
 })();
 
 </script>
