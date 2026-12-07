@@ -3,54 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0a0a">
-<style>
-  html { -webkit-text-size-adjust: 100%; }
-  img, canvas { max-width: 100%; }
-</style>
-  <title>Life OS</title>
+  <meta name="theme-color" content="#060606">
+  <title>Study Tracker — Life OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page-loader" id="pageLoader">
-  <div class="loader-bolt">⚡</div>
-</div>
-<div class="card page-content" id="pageContent">
-  <h1>📚 Life OS — Study Tracker</h1>
-  <p>Rate your understanding, not your hours.</p>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="page-loader" id="pageLoader" aria-hidden="true"><span>⚡</span></div>
+  <div class="page-transition" id="pageTransition" aria-hidden="true"><span>⚡</span></div>
 
-  <input type="text" id="topic" placeholder="e.g. Newton's Laws, Electrochemistry...">
+  <main class="app-shell page-content" id="pageContent">
+    <header class="topbar">
+      <a class="back-link" id="backHome" href="../index.html" aria-label="Back to Life OS home">
+        <span class="back-arrow">←</span><span>Back to Life OS</span>
+      </a>
+      <a class="wordmark" href="../index.html" aria-label="Life OS home"><span>Life</span> OS<span class="wordmark-dot">.</span></a>
+      <span class="topbar-label"><i></i> YOUR WORKSPACE</span>
+    </header>
 
-  <div class="row">Can I explain it clearly? <span id="v1">3</span></div>
-  <input type="range" min="1" max="5" value="3" id="s1" oninput="updateScore(1,this.value)">
+    <section class="intro">
+      <div class="eyebrow"><span>⚡</span> LEARN WITH CLARITY</div>
+      <h1>Study <span>Tracker</span></h1>
+      <p class="intro-copy">Measure how well you understand a concept — not just how long you studied.</p>
+    </section>
 
-  <div class="row">Do I understand the logic? <span id="v2">3</span></div>
-  <input type="range" min="1" max="5" value="3" id="s2" oninput="updateScore(2,this.value)">
+    <section class="workspace-grid" aria-label="Study tracker workspace">
+      <div class="panel form-panel">
+        <div class="panel-heading">
+          <div><span class="section-kicker">NEW SESSION</span><h2>Log your learning</h2></div>
+          <span class="panel-icon">✦</span>
+        </div>
+        <label class="field-label" for="topic">What did you study?</label>
+        <input type="text" id="topic" placeholder="e.g. Newton's Laws, Electrochemistry..." autocomplete="off">
 
-  <div class="row">Can I apply it to new problems? <span id="v3">3</span></div>
-  <input type="range" min="1" max="5" value="3" id="s3" oninput="updateScore(3,this.value)">
+        <div class="rating-list">
+          <div class="rating-block">
+            <div class="rating-heading"><label for="s1">Can I explain it clearly?</label><output id="v1" for="s1">3</output></div>
+            <input type="range" min="1" max="5" value="3" id="s1" oninput="updateScore(1,this.value)">
+            <div class="range-labels"><span>Not yet</span><span>Confident</span></div>
+          </div>
+          <div class="rating-block">
+            <div class="rating-heading"><label for="s2">Do I understand the logic?</label><output id="v2" for="s2">3</output></div>
+            <input type="range" min="1" max="5" value="3" id="s2" oninput="updateScore(2,this.value)">
+            <div class="range-labels"><span>Not yet</span><span>Confident</span></div>
+          </div>
+          <div class="rating-block">
+            <div class="rating-heading"><label for="s3">Can I apply it to new problems?</label><output id="v3" for="s3">3</output></div>
+            <input type="range" min="1" max="5" value="3" id="s3" oninput="updateScore(3,this.value)">
+            <div class="range-labels"><span>Not yet</span><span>Confident</span></div>
+          </div>
+        </div>
+        <button class="save-button" onclick="save()"><span>Save study entry</span><span>→</span></button>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </div>
 
-  <button class="save-button" onclick="save()">Save Entry</button>
-  <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      <aside class="insight-panel">
+        <span class="section-kicker">A BETTER WAY TO REVIEW</span>
+        <div class="insight-mark">✧</div>
+        <h2>Understanding<br>over hours.</h2>
+        <p>Be honest with each rating. A lower score is useful — it shows you exactly what to revisit next.</p>
+        <div class="insight-rule"></div>
+        <div class="scale-guide"><span class="scale-number">1–2</span><span><b>Revisit</b><small>Strengthen the basics</small></span></div>
+        <div class="scale-guide"><span class="scale-number">3</span><span><b>Developing</b><small>Keep practising</small></span></div>
+        <div class="scale-guide"><span class="scale-number">4–5</span><span><b>Strong</b><small>Ready to apply</small></span></div>
+      </aside>
+    </section>
 
-  <div id="log">
-    <h2>YOUR STUDY ENTRIES</h2>
-    <p class="empty" id="empty">No entries yet.</p>
-  </div>
-</div>
-<script src="script.js"></script>
+    <section class="entries-section" id="log">
+      <div class="entries-heading"><div><span class="section-kicker">YOUR HISTORY</span><h2>Study entries</h2></div><span class="history-mark">RECENT FIRST</span></div>
+      <p class="empty" id="empty">Your saved study sessions will appear here.</p>
+    </section>
+    <footer class="page-footer"><span>Life OS</span><span>Small steps. Clear progress.</span></footer>
+  </main>
+
+  <script src="script.js"></script>
   <script>
-document.addEventListener('DOMContentLoaded', function() {
-  setTimeout(function() {
-    var loader = document.getElementById('pageLoader');
-    var content = document.getElementById('pageContent');
-    if (loader) {
-      loader.classList.add('hide');
-      setTimeout(function() { loader.style.display = 'none'; }, 500);
-    }
-    if (content) content.classList.add('show');
-  }, 600);
-});
-</script>
+    (function(){
+      var loader=document.getElementById('pageLoader');
+      var content=document.getElementById('pageContent');
+      var transition=document.getElementById('pageTransition');
+      var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function reveal(){
+        if(loader){loader.classList.add('hide');window.setTimeout(function(){loader.style.display='none';},360);}
+        content.classList.add('show');
+      }
+      window.setTimeout(reveal, reduce ? 0 : 180);
+      document.getElementById('backHome').addEventListener('click',function(event){
+        if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||reduce)return;
+        event.preventDefault();
+        transition.classList.add('active');
+        content.classList.add('leaving');
+        window.setTimeout(function(){window.location.href='../index.html';},240);
+      });
+    })();
+  </script>
 </body>
 </html>
