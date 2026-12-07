@@ -383,9 +383,67 @@
       transition: transform 0.3s ease;
       transform-origin: bottom;
     }
+    /* Feature-card motion: restrained lift, glow and staggered entrance */
+    .card {
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform .24s cubic-bezier(.2,.75,.25,1), border-color .24s ease, background .24s ease, box-shadow .24s ease;
+      will-change: transform;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(115deg, transparent 15%, rgba(201,168,76,.055) 48%, transparent 78%);
+      transform: translateX(-35%);
+      transition: opacity .25s ease, transform .45s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px) !important;
+      border-color: rgba(201,168,76,.38);
+      background: rgba(201,168,76,.055);
+      box-shadow: 0 12px 28px rgba(0,0,0,.24), 0 0 0 1px rgba(201,168,76,.06);
+      outline: none;
+    }
+    .card:hover::after, .card:focus-visible::after { opacity: 1; transform: translateX(18%); }
+    .card:active { transform: translateY(-1px) scale(.992) !important; }
+    .card .card-icon { transition: transform .24s ease, box-shadow .24s ease; }
+    .card:hover .card-icon, .card:focus-visible .card-icon { transform: translateY(-2px) scale(1.06); box-shadow: 0 5px 16px rgba(201,168,76,.10); }
+    .card .card-arrow { transition: color .22s ease, transform .22s ease; }
+    .grid.cards-revealed .card { animation: featureCardIn .48s cubic-bezier(.2,.75,.25,1) both; }
+    .grid.cards-revealed .card:nth-child(2) { animation-delay: 55ms; }
+    .grid.cards-revealed .card:nth-child(3) { animation-delay: 110ms; }
+    .grid.cards-revealed .card:nth-child(4) { animation-delay: 165ms; }
+    .grid.cards-revealed .card:nth-child(5) { animation-delay: 220ms; }
+    .grid.cards-revealed .card:nth-child(6) { animation-delay: 275ms; }
+    .grid.cards-revealed .card:nth-child(7) { animation-delay: 330ms; }
+    .grid.cards-revealed .card:nth-child(8) { animation-delay: 385ms; }
+    @keyframes featureCardIn { from { opacity: .35; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Short transition between the home page and a selected tool */
+    .feature-transition {
+      position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center;
+      background: rgba(6,6,6,.0); opacity: 0; pointer-events: none;
+      transition: opacity .2s ease, background .2s ease;
+    }
+    .feature-transition.active { opacity: 1; background: rgba(6,6,6,.96); }
+    .feature-transition-mark {
+      color: #d9b85b; font-size: 2rem; opacity: 0; transform: scale(.82);
+      text-shadow: 0 0 24px rgba(201,168,76,.35);
+    }
+    .feature-transition.active .feature-transition-mark { animation: featureMarkIn .28s ease forwards; }
+    @keyframes featureMarkIn { to { opacity: 1; transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .card::after, .card .card-icon, .card .card-arrow, .feature-transition { transition: none !important; }
+      .grid.cards-revealed .card { animation: none !important; }
+      .feature-transition.active .feature-transition-mark { animation: none !important; opacity: 1; transform: none; }
+    }
     .card:hover {
       border-color: rgba(201,168,76,0.25);
-      transform: translateX(4px) !important;
+      transform: translateY(-4px) !important;
       background: rgba(201,168,76,0.04);
     }
     .card:hover::before { transform: scaleY(1); }
@@ -849,6 +907,35 @@ if ('serviceWorker' in navigator) {
   document.getElementById('lumaPanelText').textContent='I can guide you through the tools and show you how this workspace is organised. Automated AI analysis is not available yet.';
 })();
 
+</script>
+
+<div class="feature-transition" id="featureTransition" aria-hidden="true"><span class="feature-transition-mark">⚡</span></div>
+
+<script>
+(function(){
+  var grid=document.querySelector('.grid');
+  if(grid && 'IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){if(entry.isIntersecting){grid.classList.add('cards-revealed');observer.disconnect();}});
+    },{threshold:.12});
+    observer.observe(grid);
+  } else if(grid){grid.classList.add('cards-revealed');}
+  var transition=document.getElementById('featureTransition');
+  var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.grid a.card[href]').forEach(function(card){
+    card.addEventListener('click',function(event){
+      if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var destination=card.getAttribute('href');
+      if(!destination || destination.charAt(0)==='#' || card.target==='_blank') return;
+      try{var url=new URL(destination,window.location.href);if(url.origin!==window.location.origin)return;}catch(e){return;}
+      if(reduceMotion)return;
+      event.preventDefault();
+      card.classList.add('is-opening');
+      transition.classList.add('active');
+      window.setTimeout(function(){window.location.href=destination;},210);
+    });
+  });
+})();
 </script>
 </body>
 </html>
