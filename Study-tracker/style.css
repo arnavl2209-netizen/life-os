@@ -1,4 +1,8 @@
+* { box-sizing: border-box; }
 body {
+  min-height: 100vh;
+  margin: 0;
+  align-items: flex-start;
   background: #0f0f0f;
   color: #f0f0f0;
   font-family: sans-serif;
@@ -11,7 +15,9 @@ body {
   border-radius: 16px;
   padding: 30px;
   width: 100%;
-  max-width: 460px;
+  max-width: 520px;
+  border: 1px solid #292929;
+  box-shadow: 0 18px 50px rgba(0,0,0,.22);
 }
 h1 { color: #c9a84c; margin-bottom: 6px; font-size: 1.4rem; }
 p  { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
@@ -115,3 +121,24 @@ button:hover { background: #e0c068; }
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Study Tracker polish */
+.card { animation: cardSettle .55s cubic-bezier(.2,.75,.25,1) both; }
+input[type="text"] { box-sizing:border-box; outline:none; transition:border-color .2s, box-shadow .2s; }
+input[type="text"]:focus { border-color:#c9a84c; box-shadow:0 0 0 3px rgba(201,168,76,.10); }
+.row { gap:14px; align-items:center; line-height:1.45; }
+.row span { min-width:22px; text-align:center; }
+input[type="range"] { cursor:pointer; }
+input[type="range"]:focus-visible { outline:2px solid #c9a84c; outline-offset:5px; border-radius:8px; }
+.save-button { transition:transform .18s ease, background .2s ease, box-shadow .2s ease; }
+.save-button:hover { transform:translateY(-2px); box-shadow:0 7px 18px rgba(201,168,76,.15); }
+.save-button:active { transform:translateY(0) scale(.99); }
+.form-message { min-height:20px; margin:9px 2px 0; font-size:.8rem; color:#c9a84c; opacity:0; transition:opacity .2s; }
+.form-message.show { opacity:1; }
+.entry { animation:entryArrive .35s cubic-bezier(.2,.75,.25,1) both; border-color:#2b2b2b; transition:border-color .2s, transform .2s, background .2s; }
+.entry:hover { border-color:#5a4a25; transform:translateY(-2px); background:#131313; }
+.empty { border:1px dashed #292929; border-radius:12px; padding:22px 14px; }
+@keyframes cardSettle { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes entryArrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:520px) { body { padding:18px 12px; } .card { padding:22px 18px; border-radius:14px; } h1 { font-size:1.25rem; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
