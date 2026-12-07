@@ -1,0 +1,33 @@
+/* Shared premium visual system for Life OS tool pages */
+:root{color-scheme:dark;--life-gold:#c9a84c;--life-gold-light:#e8c96a;--life-panel:rgba(255,255,255,.027);--life-line:rgba(255,255,255,.08)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:#060606!important;color:#f0f0f0!important;font-family:'Inter',sans-serif!important;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;z-index:0;pointer-events:none;inset:0;background:radial-gradient(ellipse 420px 420px at 4% 14%,rgba(201,168,76,.075),transparent 72%),radial-gradient(ellipse 360px 360px at 96% 88%,rgba(201,168,76,.045),transparent 72%)}
+.container,.card,.page-content{position:relative;z-index:1}
+.container{width:min(100%,980px)!important;max-width:980px!important;margin:0 auto}
+body{padding:28px 24px!important}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.018))!important;border:1px solid var(--life-line)!important;border-radius:20px!important;box-shadow:0 18px 60px rgba(0,0,0,.24);backdrop-filter:blur(12px)}
+.header{margin-bottom:28px!important}
+.back{display:inline-flex!important;align-items:center;gap:8px;color:#aaa!important;font-size:.78rem!important;font-weight:650;text-decoration:none!important;margin-bottom:18px!important;transition:color .2s,transform .2s}
+.back:hover{color:var(--life-gold-light)!important;transform:translateX(-3px)}
+h1{color:#f5f2e9!important;font-size:clamp(2rem,5vw,3rem)!important;font-weight:850!important;letter-spacing:-1.5px!important;line-height:1.1;margin:0 0 9px!important}
+h1::first-letter{color:var(--life-gold)}
+.subtitle,body>p{color:#888!important;font-size:.88rem!important;line-height:1.7}
+h2{color:#e8e5dc}
+label{color:#bbb!important;font-size:.78rem!important;font-weight:600}
+input,textarea,select{font-family:'Inter',sans-serif!important;background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,255,255,.11)!important;border-radius:11px!important;color:#f4f4f4!important;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:rgba(201,168,76,.7)!important;box-shadow:0 0 0 3px rgba(201,168,76,.09)}
+button{font-family:'Inter',sans-serif!important;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(0) scale(.99)}
+/* Shared panel surfaces */
+.stat-card,.stat-box,.summary-card,.budget-card,.savings-card,.add-card,.breakdown-card,.log-card,.chart-card,.settings-card,.timer-card,.goal-wrap,.progress-wrap,.streak-section,.cards-list,.no-cards,.progress-wrap{background:var(--life-panel)!important;border:1px solid var(--life-line)!important;border-radius:16px!important;box-shadow:0 10px 34px rgba(0,0,0,.12)}
+.stat-num,.stat-number,.summary-amount,.stat-box .stat-num{color:var(--life-gold-light)!important}
+.stat-label,.summary-label,.chart-sub{color:#777!important;letter-spacing:1.1px!important}
+.entry,.habit-card,.streak-item,.expense-entry,.card-item{background:rgba(255,255,255,.025)!important;border-color:rgba(255,255,255,.08)!important;border-radius:13px!important;transition:transform .2s,border-color .2s,background .2s}
+.entry:hover,.habit-card:hover,.streak-item:hover,.card-item:hover{border-color:rgba(201,168,76,.28)!important;transform:translateY(-2px)}
+button:not(.mode-btn):not(.ctrl-btn):not(.start-btn):not(.sub-btn):not(.currency-btn):not(.budget-edit):not(.delete-btn):not(.habit-delete):not(.delete-btn):not(.skip-log):not(.rate-btn):not(.modal-cancel){border-radius:11px}
+.page-loader{background:#060606!important}
+.page-loader .loader-bolt{color:var(--life-gold);text-shadow:0 0 24px rgba(201,168,76,.4)}
+@media(max-width:700px){body{padding:18px 13px!important}.container{max-width:100%!important}.card{padding:22px 18px!important}.stats-row{gap:8px}.stat-card,.stat-box{padding:12px 9px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
