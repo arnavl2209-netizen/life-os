@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>
 (function(){
 var body=document.body,kind=[...body.classList].find(function(c){return /^tool-/.test(c);});if(!kind)return;
-var journal=kind==='tool-journal',outer=journal?document.querySelector('.container'):document.getElementById('pageContent'),root=journal?document.getElementById('pageContent'):outer;if(!outer||!root)return;
+var journal=kind==='tool-journal',root=document.getElementById('pageContent'),outer=journal?document.querySelector('.container'):(root&&root.parentElement);if(!outer||!root)return;
 var header=root.querySelector(':scope > .header'),back=root.querySelector(':scope > a.back')||(header&&header.querySelector('a.back')),h1=root.querySelector(':scope > h1')||(header&&header.querySelector('h1')),sub=root.querySelector(':scope > .subtitle')||(header&&header.querySelector('.subtitle'))||root.querySelector(':scope > p'),currency=header&&header.querySelector('.currency-toggle');
 var top=document.createElement('header');top.className='os-topbar';top.innerHTML='<a class="os-back" href="../index.html"><span>←</span> Back to Life OS</a><a class="os-wordmark" href="../index.html"><b>Life</b> OS<span>.</span></a><span class="os-status"><i></i> YOUR WORKSPACE</span>';
 if(back)back.remove();if(header)header.remove();if(h1)h1.remove();if(sub)sub.remove();
