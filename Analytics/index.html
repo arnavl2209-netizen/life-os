@@ -14,7 +14,12 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="tool-analytics">
-  <div class="page-loader" id="pageLoader">
+  <header class="os-topbar">
+  <a class="os-back" href="../index.html"><span>←</span> Back to Life OS</a>
+  <a class="os-wordmark" href="../index.html"><b>Life</b> OS<span>.</span></a>
+  <span class="os-status"><i></i> YOUR WORKSPACE</span>
+</header>
+<div class="page-loader" id="pageLoader">
   <div class="loader-bolt">⚡</div>
 </div>
 <div class="container page-content" id="pageContent">
@@ -102,12 +107,12 @@ document.addEventListener('DOMContentLoaded', function() {
 var body=document.body,kind=[...body.classList].find(function(c){return /^tool-/.test(c);});if(!kind)return;
 var journal=kind==='tool-journal',root=document.getElementById('pageContent'),outer=journal?document.querySelector('.container'):(root&&root.parentElement);if(!outer||!root)return;
 var header=root.querySelector(':scope > .header'),back=root.querySelector(':scope > a.back')||(header&&header.querySelector('a.back')),h1=root.querySelector(':scope > h1')||(header&&header.querySelector('h1')),sub=root.querySelector(':scope > .subtitle')||(header&&header.querySelector('.subtitle'))||root.querySelector(':scope > p'),currency=header&&header.querySelector('.currency-toggle');
-var top=document.createElement('header');top.className='os-topbar';top.innerHTML='<a class="os-back" href="../index.html"><span>←</span> Back to Life OS</a><a class="os-wordmark" href="../index.html"><b>Life</b> OS<span>.</span></a><span class="os-status"><i></i> YOUR WORKSPACE</span>';
+var top=outer.querySelector(':scope > .os-topbar')||document.querySelector('body > .os-topbar');if(!top){top=document.createElement('header');top.className='os-topbar';top.innerHTML='<a class="os-back" href="../index.html"><span>←</span> Back to Life OS</a><a class="os-wordmark" href="../index.html"><b>Life</b> OS<span>.</span></a><span class="os-status"><i></i> YOUR WORKSPACE</span>';}
 if(back)back.remove();if(header)header.remove();if(h1)h1.remove();if(sub)sub.remove();
 var title=h1?h1.textContent.replace(/^[^A-Za-z0-9]+/,'').trim():'Your Workspace',subtitle=sub?sub.textContent.trim():'A clearer way to track your progress.';
 var tags={'tool-journal':'REFLECT WITH INTENTION','tool-jee':'PREPARE WITH PRECISION','tool-habits':'BUILD CONSISTENCY','tool-analytics':'SEE YOUR PROGRESS','tool-pomodoro':'FOCUS WITH CLARITY','tool-expenses':'MAKE EVERY RUPEE COUNT','tool-flashcards':'REMEMBER WHAT MATTERS'};
 var intro=document.createElement('section');intro.className='os-intro';intro.innerHTML='<div class="os-eyebrow"><span>⚡</span> '+tags[kind]+'</div><h1>'+title.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</h1><p>'+subtitle.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>';
-outer.classList.add('os-shell');root.classList.add('os-content');outer.insertBefore(top,root);outer.insertBefore(intro,root);
+outer.classList.add('os-shell');root.classList.add('os-content');if(!top.isConnected)outer.insertBefore(top,root);outer.insertBefore(intro,root);
 var workspace=document.createElement('section');workspace.className='os-workspace';var primary=document.createElement('div');primary.className='os-primary';var aside=document.createElement('aside');aside.className='os-insight';var history=document.createElement('section');history.className='os-history';
 function move(sel,target){var el=root.querySelector(sel);if(el){target.appendChild(el);return el;}}
 if(kind==='tool-journal'){move('#log',history);root.querySelectorAll('.field,button[onclick="save()"]').forEach(function(n){primary.appendChild(n);});aside.innerHTML='<span class="os-kicker">A MOMENT TO THINK</span><div class="os-symbol">✧</div><h2>Decisions<br>shape direction.</h2><p>Capture the choice, the thinking behind it, and what you might learn for next time.</p><div class="os-rule"></div><div class="os-tip"><b>01</b><span><strong>Be honest</strong><small>Write what actually happened</small></span></div><div class="os-tip"><b>02</b><span><strong>Find the reason</strong><small>Notice what influenced you</small></span></div><div class="os-tip"><b>03</b><span><strong>Learn forward</strong><small>Turn reflection into action</small></span></div>';}
