@@ -19,7 +19,7 @@
   if (pageRoot && !reduceMotion) requestAnimationFrame(function(){ pageRoot.classList.add('lifeos-motion-enter'); });
   var navigating = false;
   var featurePath = new RegExp('/life-os/(?:Study-tracker|Journal-tracker|JEE-tracker|Habit-Tracker|Analytics|Pomodoro|Expense-Tracker|Flashcards)(?:/|$)', 'i');
-  var homePath = new RegExp('/life-os/(?:index\\.html)?$', 'i');
+  var homePath = new RegExp('/life-os/(?:index\.html)?$', 'i');
   document.addEventListener('click', function(event) {
     if(event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
