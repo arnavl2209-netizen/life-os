@@ -696,6 +696,7 @@ var transition=document.createElement('div');transition.className='os-transition
 top.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduce)return;e.preventDefault();transition.classList.add('active');outer.classList.add('os-leaving');setTimeout(function(){location.href=a.href;},250);});});
 })();
 </script>
+  <script src="../motion.js"></script>
 </body>
 </html>
 
