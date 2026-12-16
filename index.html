@@ -714,7 +714,7 @@
 </div>
 
 <script>
-window.onload = function() {
+document.addEventListener('DOMContentLoaded', function() {
   setTimeout(function() {
     document.getElementById('splash').classList.add('hide');
     setTimeout(function() {
@@ -779,7 +779,7 @@ window.onload = function() {
     requestAnimationFrame(draw);
   }
   draw();
-};
+});
 
 function updateGreeting() {
   var h = new Date().getHours();
