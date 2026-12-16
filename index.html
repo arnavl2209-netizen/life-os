@@ -945,7 +945,17 @@ window.addEventListener('pageshow', function(event) {
   document.querySelectorAll('.card.is-opening').forEach(function(card) {
     card.classList.remove('is-opening');
   });
-  if (event.persisted) {
+
+  // A normal return navigation can also arrive with a fresh document (not BFCache).
+  // Consume the marker set by motion.js and reveal the homepage without replaying
+  // the intro splash. BFCache restores are handled the same way.
+  var returningHome = false;
+  try {
+    returningHome = sessionStorage.getItem('lifeos_returning_home') === '1';
+    if (returningHome) sessionStorage.removeItem('lifeos_returning_home');
+  } catch (error) {}
+
+  if (event.persisted || returningHome) {
     var splash = document.getElementById('splash');
     var main = document.getElementById('mainContent');
     var canvas = document.getElementById('canvas');

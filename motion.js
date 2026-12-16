@@ -34,6 +34,8 @@
       event.stopImmediatePropagation();
       if(navigating) return;
       navigating = true;
+      // Tell the homepage to bypass its intro splash on this return navigation.
+      try { sessionStorage.setItem('lifeos_returning_home', '1'); } catch (error) {}
       window.location.assign(destination.href);
       return;
     }
