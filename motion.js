@@ -18,6 +18,20 @@
   var pageRoot = document.querySelector('.os-shell, .app-shell');
   if (pageRoot && !reduceMotion) requestAnimationFrame(function(){ pageRoot.classList.add('lifeos-motion-enter'); });
   var navigating = false;
+
+  // A page restored from the browser back-forward cache keeps its old DOM.
+  // Clear any transition overlay/state so it cannot cover the restored page.
+  function resetNavigationState() {
+    navigating = false;
+    document.body.classList.remove('lifeos-navigating');
+    document.querySelectorAll('.lifeos-nav-overlay').forEach(function(overlay) {
+      overlay.remove();
+    });
+  }
+  window.addEventListener('pageshow', resetNavigationState);
+  window.addEventListener('pagehide', function(event) {
+    if (event.persisted) resetNavigationState();
+  });
   var featurePath = new RegExp('/life-os/(?:Study-tracker|Journal-tracker|JEE-tracker|Habit-Tracker|Analytics|Pomodoro|Expense-Tracker|Flashcards)(?:/|$)', 'i');
   var homePath = new RegExp('/life-os/(?:index\.html)?$', 'i');
   document.addEventListener('click', function(event) {
