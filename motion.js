@@ -27,6 +27,16 @@
     var destination;
     try { destination = new URL(link.href, window.location.href); } catch(error) { return; }
     if(destination.origin !== window.location.origin || !(featurePath.test(destination.pathname) || homePath.test(destination.pathname))) return;
+    // Returning home must never wait behind a transition overlay. Older tool pages
+    // still contain legacy exit handlers; capture-phase navigation bypasses them.
+    if(homePath.test(destination.pathname)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if(navigating) return;
+      navigating = true;
+      window.location.assign(destination.href);
+      return;
+    }
     if(reduceMotion) return;
     event.preventDefault();
     event.stopImmediatePropagation();
