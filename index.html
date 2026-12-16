@@ -937,6 +937,32 @@ if ('serviceWorker' in navigator) {
   });
 })();
 </script>
+<script>
+/* Clear stale homepage transitions when returning through browser history/BFCache. */
+window.addEventListener('pageshow', function(event) {
+  var transition = document.getElementById('featureTransition');
+  if (transition) transition.classList.remove('active');
+  document.querySelectorAll('.card.is-opening').forEach(function(card) {
+    card.classList.remove('is-opening');
+  });
+  if (event.persisted) {
+    var splash = document.getElementById('splash');
+    var main = document.getElementById('mainContent');
+    var canvas = document.getElementById('canvas');
+    if (splash) { splash.classList.add('hide'); splash.style.display = 'none'; }
+    if (main) main.classList.add('show');
+    if (canvas) canvas.classList.add('show');
+    ['dashboard','statsBar','footer'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add('show');
+    });
+    for (var i = 0; i < 8; i++) {
+      var card = document.getElementById('card' + i);
+      if (card) card.classList.add('show');
+    }
+  }
+});
+</script>
   <script src="motion.js"></script>
 </body>
 </html>
