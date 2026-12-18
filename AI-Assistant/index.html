@@ -38,15 +38,15 @@
           <button class="mode-button" data-mode="practice" type="button"><span>⌁</span><b>Practice mode</b><small>Questions from easy to hard</small></button>
         </div>
 
-        <label class="search-toggle" for="webSearchToggle">
-          <span><b>Search the web</b><small>Find current learning resources</small></span>
-          <input id="webSearchToggle" type="checkbox">
+        <label class="search-toggle" for="webSearchToggle" aria-label="Web search is disabled during the free AI test">
+          <span><b>Web search · coming later</b><small>Can add a separate usage charge</small></span>
+          <input id="webSearchToggle" type="checkbox" disabled>
           <span class="toggle-ui" aria-hidden="true"></span>
         </label>
 
         <div class="ai-privacy">
           <span aria-hidden="true">◇</span>
-          <p>This page does not save chat history. When connected, messages are sent to the configured AI provider to generate replies. Avoid sharing identifying or sensitive information.</p>
+          <p>This page does not save chat history. When connected, messages are sent to OpenRouter and the selected model provider to generate replies. Avoid sharing identifying or sensitive information.</p>
         </div>
         <a class="ai-home-link" href="../index.html">← Back to your workspace</a>
       </aside>
