@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="A guided AI learning assistant inside Life OS.">
+  <title>Life OS — AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../tool-theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="ai-page">
+  <main class="ai-shell">
+    <header class="ai-topbar">
+      <a class="ai-back" href="../index.html" aria-label="Back to Life OS"><span aria-hidden="true">←</span> Life OS</a>
+      <a class="ai-wordmark" href="../index.html"><b>Life</b> OS<span>.</span></a>
+      <div class="ai-status" id="connectionStatus"><i></i><span>Checking connection</span></div>
+    </header>
+
+    <section class="ai-layout">
+      <aside class="ai-sidebar">
+        <div class="ai-brand">
+          <div class="ai-orb" aria-hidden="true"><span></span></div>
+          <div><div class="ai-eyebrow">LIFE OS INTELLIGENCE</div><h1>AI Assistant</h1></div>
+        </div>
+        <p class="ai-side-copy">A learning companion that adapts to how you understand, practise and improve.</p>
+
+        <div class="ai-side-label">TEACHING STYLE</div>
+        <div class="mode-list" role="group" aria-label="Teaching style">
+          <button class="mode-button active" data-mode="adaptive" type="button"><span>✧</span><b>Adaptive</b><small>Choose the right approach</small></button>
+          <button class="mode-button" data-mode="basics" type="button"><span>↗</span><b>Teach from basics</b><small>Build understanding first</small></button>
+          <button class="mode-button" data-mode="hints" type="button"><span>◌</span><b>Hints first</b><small>Help me think it through</small></button>
+          <button class="mode-button" data-mode="practice" type="button"><span>⌁</span><b>Practice mode</b><small>Questions from easy to hard</small></button>
+        </div>
+
+        <label class="search-toggle" for="webSearchToggle">
+          <span><b>Search the web</b><small>Find current learning resources</small></span>
+          <input id="webSearchToggle" type="checkbox">
+          <span class="toggle-ui" aria-hidden="true"></span>
+        </label>
+
+        <div class="ai-privacy">
+          <span aria-hidden="true">◇</span>
+          <p>This page does not save chat history. When connected, messages are sent to the configured AI provider to generate replies. Avoid sharing identifying or sensitive information.</p>
+        </div>
+        <a class="ai-home-link" href="../index.html">← Back to your workspace</a>
+      </aside>
+
+      <section class="ai-chat" aria-label="AI conversation">
+        <div class="chat-heading">
+          <div><div class="ai-eyebrow">YOUR LEARNING COMPANION</div><h2>What are we learning today?</h2><p>Ask a question, explore a topic or work through a difficult concept.</p></div>
+          <button id="clearChat" class="clear-button" type="button" title="Clear this conversation">Clear chat</button>
+        </div>
+
+        <div class="connection-notice" id="connectionNotice" role="status">
+          <b>Backend setup required</b>
+          <span>The assistant interface is ready. The secure AI service must be deployed and connected before messages can be answered.</span>
+        </div>
+
+        <div class="welcome-card" id="welcomeCard">
+          <div class="welcome-mark">✧</div>
+          <h3>Learn at your pace.</h3>
+          <p>I can explain a concept, guide you with hints, or help you practise. We can adjust the approach as we go.</p>
+          <div class="prompt-grid">
+            <button class="prompt-card" type="button" data-prompt="Teach me the basics of a topic I am struggling with. Start by checking what I already know."><span>01</span><b>Teach me from scratch</b><small>Start with the foundations</small></button>
+            <button class="prompt-card" type="button" data-prompt="Help me understand a difficult concept. Ask me one question at a time and give hints before the full explanation."><span>02</span><b>Help me understand</b><small>Work through it together</small></button>
+            <button class="prompt-card" type="button" data-prompt="Create a short practice sequence of five questions, from easy to challenging. Ask one question at a time and adapt to my answers."><span>03</span><b>Give me practice</b><small>Build confidence gradually</small></button>
+            <button class="prompt-card" type="button" data-prompt="Find reliable learning resources for a topic I am studying. Summarise what each resource is useful for."><span>04</span><b>Find learning resources</b><small>Explore useful material</small></button>
+          </div>
+        </div>
+
+        <div class="message-list" id="messageList" aria-live="polite" aria-label="Conversation"></div>
+        <div class="typing-row" id="typingRow" hidden><span></span><span></span><span></span><small>Thinking through your question…</small></div>
+
+        <form class="composer" id="chatForm">
+          <label class="sr-only" for="messageInput">Message the AI Assistant</label>
+          <textarea id="messageInput" rows="1" maxlength="3000" placeholder="Ask a question or name a topic…" required></textarea>
+          <div class="composer-bottom">
+            <span>AI can make mistakes. Check important information.</span>
+            <button id="sendButton" type="submit"><span>Send</span><b aria-hidden="true">↑</b></button>
+          </div>
+        </form>
+        <p class="chat-footnote">Life OS AI is a learning aid, not a replacement for your teacher or textbooks.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
