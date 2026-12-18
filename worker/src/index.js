@@ -33,24 +33,31 @@ function json(data, status, origin, allowed) {
 }
 
 function collectResponse(response) {
+  const message = response?.choices?.[0]?.message;
+  if (!message) return { answer: "", sources: [] };
+
   let answer = "";
+  if (typeof message.content === "string") {
+    answer = message.content;
+  } else if (Array.isArray(message.content)) {
+    answer = message.content
+      .filter(part => part && (part.type === "text" || typeof part.text === "string"))
+      .map(part => part.text || "")
+      .join("\n");
+  }
+
   const sources = [];
-  for (const item of (response.output || [])) {
-    if (item.type !== "message" || !Array.isArray(item.content)) continue;
-    for (const part of item.content) {
-      if (part.type === "output_text" && typeof part.text === "string") {
-        answer += part.text;
-        for (const annotation of (part.annotations || [])) {
-          if (annotation.type === "url_citation" && annotation.url) {
-            sources.push({
-              title: String(annotation.title || "Source").slice(0, 160),
-              url: String(annotation.url).slice(0, 1500)
-            });
-          }
-        }
-      }
+  for (const annotation of (message.annotations || [])) {
+    if (annotation?.type !== "url_citation") continue;
+    const citation = annotation.url_citation || annotation;
+    if (typeof citation.url === "string" && /^https?:\/\//i.test(citation.url)) {
+      sources.push({
+        title: String(citation.title || "Source").slice(0, 160),
+        url: citation.url.slice(0, 1500)
+      });
     }
   }
+
   const unique = [];
   const seen = new Set();
   for (const source of sources) {
@@ -124,8 +131,14 @@ export default {
     const mode = TEACHING_MODES[body.mode] ? body.mode : "adaptive";
     const useSearch = body.web_search === true;
 
-    if (!env.OPENAI_API_KEY) {
+    if (!env.OPENROUTER_API_KEY) {
       return json({ error: "The AI service is not configured yet." }, 503, origin, allowed);
+    }
+
+    if (useSearch && env.ENABLE_PAID_WEB_SEARCH !== "true") {
+      return json({
+        error: "Live web search is switched off for the free test. It can add a separate search charge."
+      }, 400, origin, allowed);
     }
 
     const instructions = [
@@ -141,35 +154,40 @@ export default {
     ].join("\n");
 
     const apiBody = {
-      model: env.OPENAI_MODEL || "gpt-6.3-astra",
-      instructions,
-      input: body.messages.map(message => ({
-        role: message.role,
-        content: message.content.trim()
-      })),
-      max_output_tokens: MAX_OUTPUT_TOKENS,
-      store: false
+      model: env.OPENROUTER_MODEL || "openrouter/free",
+      messages: [
+        { role: "system", content: instructions },
+        ...body.messages.map(message => ({
+          role: message.role,
+          content: message.content.trim()
+        }))
+      ],
+      max_tokens: MAX_OUTPUT_TOKENS,
+      temperature: 0.4
     };
 
-    if (useSearch) apiBody.tools = [{ type: "web_search" }];
+    // OpenRouter web search is a separate paid feature, so it is disabled by default.
+    if (useSearch) apiBody.plugins = [{ id: "web" }];
 
     try {
-      const upstream = await fetch("https://api.openai.com/v1/responses", {
+      const upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
         headers: {
-          "Authorization": "Bearer " + env.OPENAI_API_KEY,
-          "Content-Type": "application/json"
+          "Authorization": "Bearer " + env.OPENROUTER_API_KEY,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://arnavl2209-netizen.github.io/life-os/",
+          "X-Title": "Life OS"
         },
         body: JSON.stringify(apiBody),
         signal: AbortSignal.timeout(40_000)
       });
 
       if (!upstream.ok) {
-        // Keep upstream response bodies and credentials out of browser-facing errors.
+        // Never forward upstream response bodies or credentials to the browser.
         return json({
           error: upstream.status === 429
-            ? "The AI service is busy or its usage limit has been reached. Please try again later."
-            : "The AI service could not complete that request. Please try again."
+            ? "The free AI service is busy or its usage limit has been reached. Please try again later."
+            : "The AI service could not complete that request. Check the Worker configuration and try again."
         }, upstream.status === 429 ? 429 : 502, origin, allowed);
       }
 
