@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lifeos-ai-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-18",
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://arnavl2209-netizen.github.io",
+    "OPENAI_MODEL": "gpt-6.3-astra"
+  },
+  "secrets": {
+    "required": ["OPENAI_API_KEY"]
+  }
+}
