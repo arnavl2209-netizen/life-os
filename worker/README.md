@@ -9,6 +9,7 @@ This Cloudflare Worker is the server-side gateway between the Life OS GitHub Pag
 - Keeps the OpenRouter key in a Cloudflare Worker secret.
 - Allows browser requests only from the configured Life OS origin.
 - Validates message count, message size and request-body size.
+- Applies an approximate app-wide cap of 10 chat requests per minute per Cloudflare location through a Worker rate-limit binding.
 - Supports adaptive, basics, hints and practice teaching modes.
 - Returns answer text and URL citations when the upstream response supplies them.
 - Keeps conversation history in the browser page's memory only; the Worker does not persist chat history or write messages to its own logs.
@@ -22,7 +23,7 @@ The selected upstream model/provider and OpenRouter have their own data-handling
 2. Revoke any API key that has been shared in a chat or repository. Create a new OpenRouter key with a low usage limit.
 3. Install Node.js, then from this directory run `npx wrangler login` to connect your Cloudflare account.
 4. Add the new key interactively: `npx wrangler secret put OPENROUTER_API_KEY`. Paste it only into the hidden terminal prompt. Never put it in GitHub, frontend JavaScript, or `wrangler.jsonc`.
-5. Before exposing the endpoint, configure Cloudflare rate limiting and usage monitoring for this Worker. CORS is not authentication; a non-browser caller can forge an Origin header. Do not treat this MVP as production-ready until rate limits and abuse controls are in place.
+5. The Wrangler config includes a built-in approximate limit of 10 chat requests per minute per Cloudflare location. This is not strict global enforcement and is not authentication; a non-browser caller can forge an Origin header. Keep usage monitoring enabled and do not treat this MVP as production-ready until stronger abuse controls are in place.
 6. Deploy with `npx wrangler deploy`.
 7. Copy the deployed Worker URL into `AI-Assistant/config.js` as `window.LIFEOS_AI_API_URL = "https://YOUR-WORKER-URL";`.
 8. Keep `ALLOWED_ORIGINS` restricted to the exact production site origin.
@@ -47,4 +48,4 @@ Run `npx wrangler dev` after setting `OPENROUTER_API_KEY` as a local secret. Kee
 
 ## Production hardening still required
 
-This is an MVP foundation, not a public-production launch. Add reliable rate limits, usage alerts, abuse monitoring and appropriate authentication/quotas before allowing broader public access.
+This is an MVP foundation, not a public-production launch. The built-in rate limit is approximate and separately enforced in each Cloudflare location. Add strict quotas, usage alerts, abuse monitoring and appropriate authentication before allowing broader public access.
