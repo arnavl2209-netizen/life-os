@@ -11,6 +11,16 @@
     "OPENROUTER_MODEL": "openrouter/free",
     "ENABLE_PAID_WEB_SEARCH": "false"
   },
+  "ratelimits": [
+    {
+      "name": "CHAT_RATE_LIMITER",
+      "namespace_id": "18122026",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ],
   "secrets": {
     "required": ["OPENROUTER_API_KEY"]
   }
