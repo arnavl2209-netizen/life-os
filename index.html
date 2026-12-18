@@ -1157,7 +1157,7 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 <script>
-/* Clear homepage transitions when returning through browser history/BFCache./* Clear stale homepage transitions when returning through browser history/BFCache. */
+/* Clear homepage transitions when returning through browser history/BFCache. */
 window.addEventListener('pageshow', function(event) {
   var transition = document.getElementById('featureTransition');
   if (transition) transition.classList.remove('active');
