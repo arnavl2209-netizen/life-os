@@ -8,9 +8,10 @@
   },
   "vars": {
     "ALLOWED_ORIGINS": "https://arnavl2209-netizen.github.io",
-    "OPENAI_MODEL": "gpt-6.3-astra"
+    "OPENROUTER_MODEL": "openrouter/free",
+    "ENABLE_PAID_WEB_SEARCH": "false"
   },
   "secrets": {
-    "required": ["OPENAI_API_KEY"]
+    "required": ["OPENROUTER_API_KEY"]
   }
 }
