@@ -7,11 +7,11 @@
   style.textContent = [
     '.lifeos-motion-enter{animation:lifeosPageEnter 520ms cubic-bezier(.22,.72,.2,1) both!important;will-change:opacity,transform}',
     '@keyframes lifeosPageEnter{from{opacity:0;transform:translate3d(0,14px,0) scale(.995)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}',
-    '.lifeos-nav-overlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(201,168,76,.10),rgba(6,6,6,.98) 48%,#060606 100%);transition:opacity 280ms cubic-bezier(.22,.72,.2,1)}',
+    '.lifeos-nav-overlay{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;pointer-events:none;opacity:0;background:radial-gradient(circle at center,rgba(201,168,76,.10),rgba(6,6,6,.98) 48%,#060606 100%);transition:opacity 150ms cubic-bezier(.22,.72,.2,1)}',
     '.lifeos-nav-overlay.is-active{opacity:1}',
-    '.lifeos-nav-bolt{color:#e8c96a;font:800 2.6rem/1 Inter,sans-serif;text-shadow:0 0 18px rgba(201,168,76,.55),0 0 48px rgba(201,168,76,.3);animation:lifeosBoltArrive 460ms cubic-bezier(.16,1,.3,1) both}',
+    '.lifeos-nav-bolt{color:#e8c96a;font:800 2.6rem/1 Inter,sans-serif;text-shadow:0 0 18px rgba(201,168,76,.55),0 0 48px rgba(201,168,76,.3);animation:lifeosBoltArrive 220ms cubic-bezier(.16,1,.3,1) both}',
     '@keyframes lifeosBoltArrive{0%{opacity:0;transform:scale(.58) translateY(8px);filter:blur(7px)}58%{opacity:1;transform:scale(1.18) translateY(-1px);filter:blur(0)}100%{opacity:1;transform:scale(1) translateY(0)}}',
-    'body.lifeos-navigating .os-shell,body.lifeos-navigating .app-shell,body.lifeos-navigating .container{opacity:0!important;transform:translate3d(0,7px,0) scale(.995)!important;transition:opacity 220ms ease,transform 220ms cubic-bezier(.22,.72,.2,1)!important}',
+    'body.lifeos-navigating .os-shell,body.lifeos-navigating .app-shell,body.lifeos-navigating .container{opacity:0!important;transform:translate3d(0,7px,0) scale(.995)!important;transition:opacity 130ms ease,transform 130ms cubic-bezier(.22,.72,.2,1)!important}',
     '@media(prefers-reduced-motion:reduce){.lifeos-motion-enter{animation:none!important}.lifeos-nav-overlay,.lifeos-nav-bolt{transition:none!important;animation:none!important}body.lifeos-navigating .os-shell,body.lifeos-navigating .app-shell,body.lifeos-navigating .container{transition:none!important}}'
   ].join('\n');
   document.head.appendChild(style);
@@ -64,6 +64,6 @@
     overlay.innerHTML = '<span class="lifeos-nav-bolt">⚡</span>';
     document.body.appendChild(overlay);
     requestAnimationFrame(function(){ overlay.classList.add('is-active'); document.body.classList.add('lifeos-navigating'); });
-    window.setTimeout(function(){ window.location.assign(destination.href); }, 290);
+    window.setTimeout(function(){ window.location.assign(destination.href); }, 155);
   }, true);
 })();
