@@ -594,7 +594,7 @@
 
   <div class="section-head" id="tools">
     <div><div class="section-kicker">Inside Life OS</div><h2 class="section-heading">Eight tools. One workspace.</h2></div>
-    <p class="section-copy">Open the tool you need, record what matters, and return to your dashboard.</p>
+    <p class="section-copy">Use the tools to track your progress, and ask your AI learning companion when you need guidance.</p>
   </div>
   <div class="grid">
     <a href="Study-tracker/index.html" class="card" id="card0">
@@ -676,6 +676,16 @@
       </div>
       <div class="card-arrow">→</div>
     </a>
+
+    <a href="AI-Assistant/index.html" class="card" id="card8">
+      <div class="card-icon icon-study">✧</div>
+      <div class="card-body">
+        <div class="card-title">AI Assistant</div>
+        <div class="card-desc">Learn from basics, get guided hints and practise with an adaptive learning companion.</div>
+        <span class="tag">⚙️ Setup in progress</span>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
   </div>
 
 <section class="section" id="how-it-works">
@@ -727,7 +737,7 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(function() { document.getElementById('dashboard').classList.add('show'); }, 200);
     setTimeout(function() { document.getElementById('statsBar').classList.add('show'); }, 350);
 
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 9; i++) {
       (function(index) {
         setTimeout(function() {
           var card = document.getElementById('card' + index);
@@ -966,7 +976,7 @@ window.addEventListener('pageshow', function(event) {
       var el = document.getElementById(id);
       if (el) el.classList.add('show');
     });
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 9; i++) {
       var card = document.getElementById('card' + i);
       if (card) card.classList.add('show');
     }
