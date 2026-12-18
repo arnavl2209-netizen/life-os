@@ -102,6 +102,18 @@ export default {
       return json({ error: "Not found." }, 404, origin, allowed);
     }
 
+    // Keep a modest app-wide request budget for the first public test.
+    // Cloudflare's built-in counters are approximate and local to each Cloudflare location.
+    try {
+      if (!env.CHAT_RATE_LIMITER) throw new Error("Rate limiter binding is missing.");
+      const { success } = await env.CHAT_RATE_LIMITER.limit({ key: "lifeos-ai-chat" });
+      if (!success) {
+        return json({ error: "Life OS AI is receiving too many requests. Please wait a minute and try again." }, 429, origin, allowed);
+      }
+    } catch {
+      return json({ error: "The AI service is not fully configured yet. Please try again later." }, 503, origin, allowed);
+    }
+
     const declaredLength = Number(request.headers.get("Content-Length") || 0);
     if (declaredLength > MAX_BODY_BYTES) {
       return json({ error: "The message is too large. Shorten it and try again." }, 413, origin, allowed);
