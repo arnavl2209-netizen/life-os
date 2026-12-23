@@ -709,6 +709,92 @@
       *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
     }
 
+
+    /* Homepage layout v2 — stronger hero and roomier feature cards. */
+    .hero {
+      display:grid;
+      grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);
+      align-items:center;
+      gap:clamp(28px,5vw,64px);
+      padding:58px 0 42px;
+      margin:0 0 24px;
+    }
+    .hero-copy { min-width:0; position:relative; z-index:1; }
+    .hero::after { display:none; }
+    .hero h1 { font-size:clamp(4rem,8.5vw,6.7rem); letter-spacing:-.085em; margin:0 0 22px; }
+    .hero-tag { gap:9px; padding:8px 13px; font-size:.64rem; letter-spacing:1.55px; }
+    .hero-sub { max-width:540px; font-size:clamp(1rem,1.8vw,1.12rem); line-height:1.85; margin-bottom:26px; }
+    .hero-actions { gap:12px; margin:27px 0 19px; }
+    .hero-name { color:#8c9098; font-size:.76rem; letter-spacing:.01em; }
+    .hero-visual {
+      position:relative; overflow:hidden; min-width:0; padding:25px 25px 20px;
+      border:1px solid rgba(215,182,92,.24); border-radius:23px;
+      background:radial-gradient(ellipse at 82% 8%,rgba(201,168,76,.16),transparent 42%),linear-gradient(145deg,rgba(29,30,32,.97),rgba(12,13,15,.96) 68%);
+      box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.055);
+      isolation:isolate;
+    }
+    .hero-visual::before {
+      content:"";position:absolute;width:210px;height:210px;right:-105px;bottom:-115px;border:1px solid rgba(215,182,92,.13);border-radius:50%;
+      box-shadow:0 0 0 22px rgba(215,182,92,.025),0 0 0 46px rgba(215,182,92,.018);pointer-events:none;z-index:-1;
+    }
+    .hero-visual-top,.hero-visual-foot { display:flex;align-items:center;gap:9px;color:#9b927b;font-size:.61rem;font-weight:800;letter-spacing:1.55px; }
+    .hero-visual-dot { width:7px;height:7px;border-radius:50%;background:#d8b95f;box-shadow:0 0 12px rgba(216,185,95,.75); }
+    .hero-visual-index { margin-left:auto;color:#666b73;font-variant-numeric:tabular-nums; }
+    .hero-visual-heading { margin:32px 0 24px;color:#f1eee6;font-size:clamp(1.45rem,2.6vw,2rem);font-weight:500;line-height:1.25;letter-spacing:-.055em; }
+    .hero-visual-heading strong { color:#e4c66f;font-weight:750; }
+    .hero-visual-flow { padding:4px 0; }
+    .hero-flow-item { display:flex;align-items:center;gap:13px;padding:11px 0; }
+    .hero-flow-icon { display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border:1px solid rgba(215,182,92,.22);border-radius:12px;background:rgba(201,168,76,.08);color:#e2c66f;font-size:1.1rem; }
+    .hero-flow-item b { display:block;color:#e8e5dc;font-size:.74rem;letter-spacing:1.1px;margin-bottom:3px; }
+    .hero-flow-item small { display:block;color:#888d96;font-size:.72rem; }
+    .hero-flow-item i { margin-left:auto;color:#666b73;font-style:normal;font-size:.66rem;letter-spacing:1px; }
+    .hero-flow-line { height:1px;margin-left:19px;background:linear-gradient(90deg,rgba(215,182,92,.22),rgba(255,255,255,.035) 75%,transparent); }
+    .hero-visual-foot { justify-content:space-between;margin-top:19px;padding-top:15px;border-top:1px solid rgba(255,255,255,.07);color:#747984;font-size:.56rem; }
+    .hero-foot-spark { color:#d8b95f;font-size:1rem; }
+    .section-head { margin:72px 0 24px; }
+    .section-head .section-kicker { margin-bottom:11px; }
+    .grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+    .card {
+      min-height:184px;padding:24px;gap:14px;align-items:flex-start;flex-direction:column;
+      border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.052),rgba(255,255,255,.018));
+      border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px rgba(255,255,255,.035),0 10px 30px rgba(0,0,0,.12);
+    }
+    .card::before { width:2px; }
+    .card-icon { width:52px;height:52px;min-width:52px;border-radius:15px;font-size:1.55rem; }
+    .card-body { width:100%;flex:1; }
+    .card-title { font-size:1.02rem;letter-spacing:-.02em;margin-bottom:7px; }
+    .card-desc { max-width:38ch;color:#a5a8af;font-size:.81rem;line-height:1.65; }
+    .card .tag { margin-top:13px; }
+    .card-arrow { position:absolute;right:23px;top:23px;padding:0;color:#777b83;font-size:1.15rem; }
+    .card:hover { transform:translateY(-5px)!important;border-color:rgba(215,182,92,.34);background:linear-gradient(145deg,rgba(201,168,76,.085),rgba(255,255,255,.025));box-shadow:0 16px 38px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.045); }
+    .card:hover .card-arrow { transform:translate(2px,-2px); }
+    .value-panel { gap:16px; }
+    .value-item { min-height:170px;padding:24px; }
+    .value-icon { font-size:1.45rem; }
+    @media (min-width:900px) {
+      .hero { grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr); }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:899px) {
+      .hero { grid-template-columns:1fr;gap:28px;padding:42px 0 30px; }
+      .hero-visual { max-width:620px;width:100%; }
+      .hero h1 { font-size:clamp(3.8rem,12vw,6rem); }
+    }
+    @media (max-width:700px) {
+      .hero { padding:34px 0 24px;gap:25px; }
+      .hero h1 { font-size:clamp(3.4rem,15vw,5rem); }
+      .hero-sub { font-size:.98rem;line-height:1.75; }
+      .hero-visual { padding:21px;border-radius:19px; }
+      .hero-visual-heading { margin:25px 0 18px; }
+      .grid { grid-template-columns:1fr;gap:13px; }
+      .card { min-height:166px;padding:21px; }
+      .card-arrow { right:20px;top:20px; }
+      .value-item { min-height:0;padding:20px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .hero-visual,.card { transition:none!important; }
+    }
+
   </style>
 </head>
 <body>
@@ -755,14 +841,28 @@
   </div>
 
   <div class="hero">
-    <div class="hero-tag">Personal Operating System</div>
-    <h1><span class="life">LIFE</span><span class="os">OS</span></h1>
-    <p class="hero-sub">Your study sessions, JEE progress, habits and focus time — organised in one practical workspace built for students.</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="#tools">Explore the tools <span aria-hidden="true">&nbsp;→</span></a>
-      <a class="btn-secondary" href="#how-it-works">How it works</a>
+    <div class="hero-copy">
+      <div class="hero-tag"><span aria-hidden="true">✦</span> YOUR PERSONAL OPERATING SYSTEM</div>
+      <h1><span class="life">LIFE</span><span class="os">OS</span></h1>
+      <p class="hero-sub">One focused space for your studies, JEE preparation, habits and everyday progress. Build a system that helps you plan, focus and keep moving.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#tools">Explore your workspace <span aria-hidden="true">&nbsp;→</span></a>
+        <a class="btn-secondary" href="#how-it-works">See how it works</a>
+      </div>
+      <p class="hero-name"><span aria-hidden="true">✦</span> Student-built. Focus-first. Made to grow with you.</p>
     </div>
-    <p class="hero-name">A student-built workspace for intentional progress.</p>
+    <aside class="hero-visual" aria-label="Life OS workspace overview">
+      <div class="hero-visual-top"><span class="hero-visual-dot"></span><span>YOUR WORKSPACE</span><span class="hero-visual-index">01 — 03</span></div>
+      <div class="hero-visual-heading">Make room for<br><strong>meaningful progress.</strong></div>
+      <div class="hero-visual-flow">
+        <div class="hero-flow-item"><span class="hero-flow-icon">◷</span><span><b>PLAN</b><small>Know what matters today</small></span><i>01</i></div>
+        <div class="hero-flow-line"></div>
+        <div class="hero-flow-item"><span class="hero-flow-icon">✦</span><span><b>FOCUS</b><small>Give your work attention</small></span><i>02</i></div>
+        <div class="hero-flow-line"></div>
+        <div class="hero-flow-item"><span class="hero-flow-icon">↗</span><span><b>REVIEW</b><small>Learn from your progress</small></span><i>03</i></div>
+      </div>
+      <div class="hero-visual-foot"><span>LESS NOISE. MORE DIRECTION.</span><span class="hero-foot-spark">✧</span></div>
+    </aside>
   </div>
 
   <div class="dashboard" id="dashboard">
