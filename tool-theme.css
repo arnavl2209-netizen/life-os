@@ -212,3 +212,43 @@ button[onclick="save()"],button[onclick="addHabit()"],button[onclick="addExpense
 @media(max-width:720px){.os-shell{padding:18px 16px 24px}.os-workspace{grid-template-columns:1fr}.os-insight{padding:22px}.os-symbol{margin:16px 0 6px}.os-intro{padding:42px 0 29px}.os-primary{padding:20px}.os-history .chart-card{width:100%;margin-right:0!important}}
 @media(max-width:430px){.os-shell{padding:15px 12px 22px}.os-topbar{grid-template-columns:1fr auto}.os-wordmark{display:none}.os-status{font-size:.55rem}.os-intro h1{letter-spacing:-1.4px!important}.os-intro p{font-size:.83rem!important}.os-primary #statsBox{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.os-ready{animation:none}.os-transition{transition:none}}
+
+
+/* Full-width viewport shell: keep the page canvas wide and centre its inner content. */
+body.os-shell {
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:100vh;
+  margin:0!important;
+  padding:26px clamp(18px,3vw,48px) 38px!important;
+}
+body.os-shell > .os-topbar,
+body.os-shell > .os-intro,
+body.os-shell > .os-content,
+body.os-shell > .os-history {
+  width:min(100%,1240px)!important;
+  max-width:1240px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.os-shell > .os-topbar { margin-bottom:0!important; }
+body.os-shell > .os-intro { padding-left:12px;padding-right:12px; }
+body.os-shell > .os-content { min-width:0; }
+body.os-shell .os-workspace {
+  grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);
+  gap:18px;
+}
+body.os-shell .os-primary,
+body.os-shell .os-insight { min-width:0; }
+body.os-shell .os-history .chart-card { width:calc(50% - 9px); }
+@media(max-width:760px) {
+  body.os-shell { padding:18px 16px 28px!important; }
+  body.os-shell .os-workspace { grid-template-columns:minmax(0,1fr); }
+  body.os-shell > .os-topbar,
+  body.os-shell > .os-intro,
+  body.os-shell > .os-content,
+  body.os-shell > .os-history { width:100%!important; }
+  body.os-shell .os-history .chart-card { width:100%; }
+}
+@media(max-width:430px) { body.os-shell { padding:15px 12px 22px!important; } }
