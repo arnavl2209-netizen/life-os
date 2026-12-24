@@ -48,3 +48,15 @@
 .welcome-next:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(201,168,76,.28);filter:brightness(1.06)}
 .welcome-next:focus-visible,.welcome-skip:focus-visible,.welcome-choice:focus-visible{outline:2px solid #f4d783;outline-offset:4px}
 @media(max-width:600px){.welcome-bottom{gap:12px}.welcome-timeline{max-width:none}.welcome-next{min-width:116px;min-height:44px;padding:0 16px;font-size:.72rem}}
+
+/* Coordinated scene-to-scene choreography */
+.welcome-scene{will-change:opacity,transform,filter}
+.welcome-scene.entering .welcome-kicker{animation:welcome-kicker-in .48s .04s both cubic-bezier(.16,1,.3,1)}
+.welcome-scene.entering .welcome-title,.welcome-scene.entering .welcome-wordmark,.welcome-scene.entering .welcome-story{animation:welcome-scene-in .68s .08s both cubic-bezier(.16,1,.3,1)}
+.welcome-scene.entering .welcome-copy{animation:welcome-copy-in .58s .2s both cubic-bezier(.16,1,.3,1)}
+.welcome-scene.exiting{animation:welcome-scene-out .2s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+.welcome-next:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
+@keyframes welcome-kicker-in{from{opacity:0;transform:translateY(8px);letter-spacing:.38em}to{opacity:1;transform:none;letter-spacing:.28em}}
+@keyframes welcome-copy-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes welcome-scene-out{to{opacity:0;transform:translateY(-10px) scale(.985);filter:blur(5px)}}
+@media(prefers-reduced-motion:reduce){.welcome-scene.entering .welcome-kicker,.welcome-scene.entering .welcome-title,.welcome-scene.entering .welcome-wordmark,.welcome-scene.entering .welcome-story,.welcome-scene.entering .welcome-copy,.welcome-scene.exiting{animation:none!important}.welcome-scene{will-change:auto}}
