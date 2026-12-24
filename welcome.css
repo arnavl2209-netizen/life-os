@@ -60,3 +60,24 @@
 @keyframes welcome-copy-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes welcome-scene-out{to{opacity:0;transform:translateY(-10px) scale(.985);filter:blur(5px)}}
 @media(prefers-reduced-motion:reduce){.welcome-scene.entering .welcome-kicker,.welcome-scene.entering .welcome-title,.welcome-scene.entering .welcome-wordmark,.welcome-scene.entering .welcome-story,.welcome-scene.entering .welcome-copy,.welcome-scene.exiting{animation:none!important}.welcome-scene{will-change:auto}}
+
+/* Richer storytelling and purposeful interaction */
+.welcome-node{display:flex;flex-direction:column;gap:3px;font-size:1.05rem}
+.welcome-node small{font:700 .48rem Inter;letter-spacing:.12em;color:#c9a84c}
+.welcome-orbit-pulse{position:absolute;left:50%;top:50%;width:90px;height:90px;transform:translate(-50%,-50%);border:1px solid rgba(232,201,106,.2);border-radius:50%;animation:welcome-pulse 3s ease-out infinite}
+.welcome-origin{width:min(680px,100%);margin:0 auto}
+.welcome-origin-line{display:flex;align-items:center;gap:12px;justify-content:center;color:#c9a84c;font:700 .62rem Inter;letter-spacing:.2em;margin-bottom:18px}
+.welcome-origin-line i{height:1px;width:42px;background:linear-gradient(90deg,transparent,#c9a84c)}
+.welcome-origin-steps{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,42px);margin:26px auto 4px}
+.welcome-origin-steps div{display:flex;align-items:center;gap:9px;color:#aaa;font-size:.76rem}
+.welcome-origin-steps b{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(201,168,76,.4);border-radius:50%;color:#e8c96a;font-size:.62rem}
+.welcome-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;cursor:pointer;font:inherit}
+.welcome-tool span{font-size:.75rem;color:#e5dfd2}
+.welcome-tool small{margin-top:5px;color:#777;font-size:.63rem}
+.welcome-tool[aria-pressed=true]{border-color:rgba(232,201,106,.72);background:rgba(201,168,76,.13);transform:translateY(-3px);box-shadow:0 8px 26px rgba(201,168,76,.1)}
+.welcome-tool:focus-visible{outline:2px solid #f4d783;outline-offset:3px}
+.welcome-toolgrid{max-width:760px}
+# 【0†welcome-tool-hint】{min-height:1.8em}
+@keyframes welcome-pulse{0%{opacity:.7;scale:.75}100%{opacity:0;scale:2.4}}
+@media(max-width:600px){.welcome-origin-steps{gap:12px}.welcome-origin-steps div{gap:6px;font-size:.68rem}.welcome-tool{min-height:96px}}
+@media(prefers-reduced-motion:reduce){.welcome-orbit-pulse{animation:none!important}}
