@@ -3,7 +3,7 @@
   'use strict';
   var KEY='lifeos_welcome_v1_seen';
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root=null,step=0,timer=null,selected='Explore everything';
+  var root=null,step=0,timer=null,selected='Explore everything',transitioning=false;
   var scenes=[
     {k:'A BETTER WAY TO MOVE FORWARD',html:'<div class="welcome-wordmark" aria-label="Life OS"><span class="wordmark-life">LIFE</span><span class="wordmark-os">OS</span></div><div class="welcome-rule"></div><p class="welcome-copy">Life doesn’t organise itself.<br><strong style="color:#e7c66f">Build the system that moves you forward.</strong></p>'},
     {k:'EVERYTHING CONNECTS',html:'<div class="welcome-orbit"><div class="welcome-node">◷</div><div class="welcome-node">⌁</div><div class="welcome-node">✦</div><div class="welcome-node">↗</div><div class="welcome-core">YOU</div></div><h1 class="welcome-title">Your goals.<br>Your habits.<br><span class="gold">Your progress.</span></h1><p class="welcome-copy">One connected space to turn intention into consistent action.</p>'},
@@ -23,7 +23,7 @@
     render();
   }
   function render(){
-    clearTimer();
+    clearTimer();transitioning=false;
     var scene=root.querySelector('.welcome-scene'),s=scenes[step];
     scene.classList.remove('entering');void scene.offsetWidth;scene.classList.add('entering');
     scene.innerHTML='<div class="welcome-kicker">'+s.k+'</div>'+s.html;
@@ -37,9 +37,26 @@
       timer=setTimeout(next,6000);
     }
   }
-  function next(){if(!root)return;clearTimer();if(step<4){step++;render()}else finish()}
+  function next(){
+    if(!root||transitioning)return;
+    clearTimer();
+    if(step>=4){finish();return}
+    transitioning=true;
+    var button=root.querySelector('.welcome-next');
+    var scene=root.querySelector('.welcome-scene');
+    if(button)button.disabled=true;
+    if(reduced){step++;render();return}
+    scene.classList.remove('entering');
+    scene.classList.add('exiting');
+    setTimeout(function(){
+      if(!root)return;
+      step++;
+      render();
+      if(button)button.disabled=false;
+    },210);
+  }
   function finish(){
-    if(!root)return;clearTimer();markSeen();
+    if(!root)return;clearTimer();transitioning=true;markSeen();
     try{sessionStorage.setItem('lifeos_welcome_start',selected)}catch(e){}
     root.classList.add('leaving');
     setTimeout(function(){if(root&&root.parentNode)root.parentNode.removeChild(root);root=null},reduced?0:820);
