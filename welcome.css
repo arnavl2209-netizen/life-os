@@ -77,7 +77,7 @@
 .welcome-tool[aria-pressed=true]{border-color:rgba(232,201,106,.72);background:rgba(201,168,76,.13);transform:translateY(-3px);box-shadow:0 8px 26px rgba(201,168,76,.1)}
 .welcome-tool:focus-visible{outline:2px solid #f4d783;outline-offset:3px}
 .welcome-toolgrid{max-width:760px}
-# 【0†welcome-tool-hint】{min-height:1.8em}
+#welcome-tool-hint{min-height:1.8em}
 @keyframes welcome-pulse{0%{opacity:.7;scale:.75}100%{opacity:0;scale:2.4}}
 @media(max-width:600px){.welcome-origin-steps{gap:12px}.welcome-origin-steps div{gap:6px;font-size:.68rem}.welcome-tool{min-height:96px}}
 @media(prefers-reduced-motion:reduce){.welcome-orbit-pulse{animation:none!important}}
