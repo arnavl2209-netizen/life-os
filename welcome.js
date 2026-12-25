@@ -14,6 +14,89 @@
   function safeSeen(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
   function markSeen(){try{localStorage.setItem(KEY,'1')}catch(e){}}
   function clearTimer(){if(timer){clearTimeout(timer);timer=null}}
+
+  var setup={mode:'',stage:0,habits:[],goals:[],subjects:[],exam:'',customHabit:'',customGoal:''};
+  var habitSuggestions=['Reading','Exercise','Revision','Journaling','Coding','Meditation','Planning the day','Consistent sleep'];
+  var goalSuggestions=['Improve academic performance','Prepare for an upcoming exam','Build a new skill','Complete a personal project','Read more consistently'];
+  var subjectSuggestions=['Physics','Chemistry','Mathematics','Biology','English','Computer Science'];
+  function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function addUnique(list,value){value=String(value||'').trim();if(value&&!list.some(function(x){return x.toLowerCase()===value.toLowerCase()}))list.push(value)}
+  function startSetup(mode){
+    clearTimer();setup={mode:mode,stage:0,habits:[],goals:[],subjects:[],exam:'',customHabit:'',customGoal:''};
+    if(mode==='My habits')setup.stage=0;
+    else if(mode==='My goals')setup.stage=1;
+    else if(mode==='My studies')setup.stage=2;
+    else setup.stage=0;
+    renderSetup();
+  }
+  function setupStages(){
+    if(setup.mode==='My habits')return ['habits'];
+    if(setup.mode==='My goals')return ['goals'];
+    if(setup.mode==='My studies')return ['studies'];
+    return ['habits','goals','studies'];
+  }
+  function toggleChoice(list,value){var i=list.indexOf(value);if(i<0)list.push(value);else list.splice(i,1);renderSetup()}
+  function renderSetup(){
+    var stages=setupStages(),stage=stages[setup.stage]||'review',scene=root.querySelector('.welcome-scene');
+    var total=stages.length,html='',heading='',sub='';
+    if(stage==='habits'){
+      heading='What habits do you want to build?';sub='Choose a few suggestions or create your own.';
+      html='<div class="setup-chips">'+habitSuggestions.map(function(x){return '<button type="button" class="setup-chip '+(setup.habits.indexOf(x)>=0?'selected':'')+'" data-kind="habit" data-value="'+esc(x)+'" aria-pressed="'+(setup.habits.indexOf(x)>=0)+'">'+esc(x)+'</button>'}).join('')+'</div><div class="setup-custom"><input id="setupCustom" type="text" maxlength="48" placeholder="Add a custom habit…"><button type="button" class="setup-add" data-add="habit">Add</button></div><p class="setup-count">'+setup.habits.length+' selected</p>';
+    } else if(stage==='goals'){
+      heading='What are you working towards?';sub='Pick a direction, then add a goal in your own words.';
+      html='<div class="setup-chips">'+goalSuggestions.map(function(x){return '<button type="button" class="setup-chip '+(setup.goals.indexOf(x)>=0?'selected':'')+'" data-kind="goal" data-value="'+esc(x)+'" aria-pressed="'+(setup.goals.indexOf(x)>=0)+'">'+esc(x)+'</button>'}).join('')+'</div><div class="setup-custom"><input id="setupCustom" type="text" maxlength="90" placeholder="Write a personal goal…"><button type="button" class="setup-add" data-add="goal">Add</button></div><p class="setup-count">'+setup.goals.length+' selected</p>';
+    } else {
+      heading='Set up your study space';sub='Choose the subjects you want to keep track of.';
+      html='<label class="setup-label" for="setupExam">What are you preparing for?</label><input class="setup-exam" id="setupExam" type="text" maxlength="70" placeholder="e.g. JEE, school exams, a personal learning goal" value="'+esc(setup.exam)+'"><div class="setup-chips">'+subjectSuggestions.map(function(x){return '<button type="button" class="setup-chip '+(setup.subjects.indexOf(x)>=0?'selected':'')+'" data-kind="subject" data-value="'+esc(x)+'" aria-pressed="'+(setup.subjects.indexOf(x)>=0)+'">'+esc(x)+'</button>'}).join('')+'</div><div class="setup-custom"><input id="setupCustom" type="text" maxlength="40" placeholder="Add another subject…"><button type="button" class="setup-add" data-add="subject">Add</button></div><p class="setup-count">'+setup.subjects.length+' subjects selected</p>';
+    }
+    scene.innerHTML='<div class="welcome-kicker">YOUR LIFE OS · SETUP '+(setup.stage+1)+' / '+total+'</div><div class="welcome-setup"><h1 class="welcome-title">'+heading+'</h1><p class="welcome-copy">'+sub+'</p>'+html+'<div class="setup-actions"><button type="button" class="setup-back">BACK</button><button type="button" class="setup-continue">'+(setup.stage===total-1?'REVIEW & SAVE':'CONTINUE')+' →</button></div><button type="button" class="setup-skip">Skip this step</button></div>';
+    root.querySelector('.welcome-counter').textContent='SETUP 0'+(setup.stage+1)+' / 0'+total;
+    root.querySelector('.welcome-next').style.display='none';
+    root.querySelector('.welcome-timeline').style.display='none';
+    scene.querySelectorAll('[data-kind]').forEach(function(btn){btn.addEventListener('click',function(){var kind=btn.getAttribute('data-kind'),value=btn.getAttribute('data-value'),list=kind==='habit'?setup.habits:(kind==='goal'?setup.goals:setup.subjects);toggleChoice(list,value)})});
+    scene.querySelector('[data-add]').addEventListener('click',addCustom);
+    scene.querySelector('#setupCustom').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addCustom()}});
+    if(scene.querySelector('#setupExam'))scene.querySelector('#setupExam').addEventListener('input',function(e){setup.exam=e.target.value});
+    scene.querySelector('.setup-back').addEventListener('click',function(){if(setup.stage>0){setup.stage--;renderSetup()}else render()});
+    scene.querySelector('.setup-continue').addEventListener('click',function(){if(setup.stage<total-1){setup.stage++;renderSetup()}else renderReview()});
+    scene.querySelector('.setup-skip').addEventListener('click',function(){if(setup.stage<total-1){setup.stage++;renderSetup()}else renderReview()});
+  }
+  function addCustom(){
+    var scene=root.querySelector('.welcome-scene'),kind=scene.querySelector('[data-add]').getAttribute('data-add'),value=scene.querySelector('#setupCustom').value;
+    addUnique(kind==='habit'?setup.habits:(kind==='goal'?setup.goals:setup.subjects),value);renderSetup();
+  }
+  function renderReview(){
+    var scene=root.querySelector('.welcome-scene');
+    var rows=[];
+    if(setup.habits.length)rows.push('<div class="setup-review-group"><b>HABITS</b><p>'+setup.habits.map(esc).join(' · ')+'</p></div>');
+    if(setup.goals.length)rows.push('<div class="setup-review-group"><b>GOALS</b><p>'+setup.goals.map(esc).join(' · ')+'</p></div>');
+    if(setup.exam||setup.subjects.length)rows.push('<div class="setup-review-group"><b>STUDIES</b><p>'+esc(setup.exam||'Study workspace')+(setup.subjects.length?' · '+setup.subjects.map(esc).join(' · '):'')+'</p></div>');
+    scene.innerHTML='<div class="welcome-kicker">YOUR FOUNDATION</div><div class="welcome-setup"><h1 class="welcome-title">Your system starts here.</h1><p class="welcome-copy">Review your choices. You can always change them later.</p>'+(rows.join('')||'<p class="setup-empty">You can set everything up later from your workspace.</p>')+'<div class="setup-actions"><button type="button" class="setup-back">BACK</button><button type="button" class="setup-continue">CREATE MY SYSTEM →</button></div><button type="button" class="setup-skip">Skip for now</button></div>';
+    root.querySelector('.welcome-counter').textContent='READY WHEN YOU ARE';
+    scene.querySelector('.setup-back').addEventListener('click',function(){setup.stage=setupStages().length-1;renderSetup()});
+    scene.querySelector('.setup-continue').addEventListener('click',saveSetup);
+    scene.querySelector('.setup-skip').addEventListener('click',finish);
+  }
+  function saveSetup(){
+    try{
+      if(setup.habits.length){
+        var existing=JSON.parse(localStorage.getItem('lifeos_habits')||'[]');
+        if(!Array.isArray(existing))existing=[];
+        var nextId=Date.now();
+        setup.habits.forEach(function(name){if(!existing.some(function(h){return String(h.name||'').replace(/^\p{Emoji_Presentation}\s*/u,'').toLowerCase()===name.toLowerCase()})){existing.push({id:nextId++,name:name,streak:0,lastDone:''})}});
+        localStorage.setItem('lifeos_habits',JSON.stringify(existing));
+      }
+      var goals=JSON.parse(localStorage.getItem('lifeos_goals')||'[]');if(!Array.isArray(goals))goals=[];
+      setup.goals.forEach(function(name){if(!goals.some(function(g){return g.title.toLowerCase()===name.toLowerCase()}))goals.push({id:Date.now()+goals.length,title:name,createdAt:new Date().toISOString(),status:'active'})});
+      localStorage.setItem('lifeos_goals',JSON.stringify(goals));
+      var profile=JSON.parse(localStorage.getItem('lifeos_study_setup')||'{}');
+      if(setup.exam)profile.exam=setup.exam;
+      if(setup.subjects.length)profile.subjects=Array.from(new Set((profile.subjects||[]).concat(setup.subjects)));
+      profile.updatedAt=new Date().toISOString();localStorage.setItem('lifeos_study_setup',JSON.stringify(profile));
+      try{sessionStorage.setItem('lifeos_returning_home','1')}catch(e){}
+    }catch(error){alert('Your setup could not be saved. Please try again.');return}
+    finish();
+  }
   function build(){
     root=document.createElement('section');root.id='welcome-experience';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Welcome to Life OS');
     root.innerHTML='<div class="welcome-grain"></div><div class="welcome-shell"><header class="welcome-top"><div class="welcome-brand">LIFE <span>OS</span></div><div class="welcome-counter">A SYSTEM FOR YOUR NEXT CHAPTER</div><button class="welcome-skip" type="button">Skip intro ↗</button></header><main class="welcome-scene entering" aria-live="polite"></main><footer class="welcome-bottom"><div class="welcome-timeline"><i></i><i></i><i></i><i></i><i></i></div><button class="welcome-next" type="button">NEXT&nbsp; →</button></footer></div>';
@@ -31,8 +114,10 @@
     root.querySelectorAll('.welcome-timeline i').forEach(function(el,i){el.classList.toggle('active',i<=step)});
     root.querySelector('.welcome-next').textContent=step===4?'CHOOSE YOUR PATH':'NEXT  →';
     if(step===4){
-      scene.querySelectorAll('[data-choice]').forEach(function(btn){btn.addEventListener('click',function(){selected=btn.getAttribute('data-choice');scene.querySelectorAll('[data-choice]').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')})})});
-      scene.querySelector('.welcome-enter').addEventListener('click',finish);
+      scene.querySelectorAll('[data-choice]').forEach(function(btn){btn.addEventListener('click',function(){selected=btn.getAttribute('data-choice');scene.querySelectorAll('[data-choice]').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')});startSetup(selected)})});
+      scene.querySelector('.welcome-enter').textContent='PERSONALISE MY LIFE OS  →';
+      scene.querySelector('.welcome-enter').addEventListener('click',function(){startSetup(selected)});
+      root.querySelector('.welcome-next').textContent='PERSONALISE  →';
     } else if(!reduced) {
       timer=setTimeout(next,step===0?8000:(step===2?12000:6000));
     }
