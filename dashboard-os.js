@@ -35,7 +35,7 @@
     document.getElementById('osRefresh').addEventListener('click',render);
     root.style.display='block';root.classList.add('show');
   }
-  render();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
   window.addEventListener('pageshow',render);
   window.addEventListener('storage',render);
 })();
