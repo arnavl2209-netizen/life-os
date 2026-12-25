@@ -5,7 +5,7 @@
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root=null,step=0,timer=null,selected='Explore everything';
   var scenes=[
-    {k:'A BETTER WAY TO MOVE FORWARD',html:'<div class="welcome-wordmark">LIFE OS</div><div class="welcome-rule"></div><p class="welcome-copy">Life doesn’t organise itself.<br><strong style="color:#e7c66f">Build the system that moves you forward.</strong></p>'},
+    {k:'',html:'<div class="welcome-launch"><div class="welcome-launch-eyebrow">INTRODUCING</div><div class="welcome-launch-mark"><span>LIFE</span><span>OS</span></div><div class="welcome-launch-line"></div><p class="welcome-launch-tagline">Life doesn’t organise itself.<br><strong>Build the system that moves you forward.</strong></p><div class="welcome-launch-foot">A PERSONAL SYSTEM FOR WHAT COMES NEXT</div></div>'},
     {k:'EVERYTHING CONNECTS',html:'<div class="welcome-orbit"><div class="welcome-node">◷</div><div class="welcome-node">⌁</div><div class="welcome-node">✦</div><div class="welcome-node">↗</div><div class="welcome-core">YOU</div></div><h1 class="welcome-title">Your goals.<br>Your habits.<br><span class="gold">Your progress.</span></h1><p class="welcome-copy">One connected space to turn intention into consistent action.</p>'},
     {k:'THE MOMENT IT BEGAN',html:'<div class="welcome-origin"><div class="welcome-origin-line">A thought. <span>One decision.</span></div><h1 class="welcome-origin-question">“What if I did<br><em>something different?</em>”</h1><div class="welcome-origin-build"><span>Not just plan.</span><span>Not just imagine.</span><strong>Build something.</strong></div><div class="welcome-origin-path"><div><i>01</i><b>THE IDEA</b><small>Start before everything is figured out.</small></div><div><i>02</i><b>THE PROJECT</b><small>Learn skills. Experiment. Keep creating.</small></div><div><i>03</i><b>THE SYSTEM</b><small>Turn habits and goals into daily action.</small></div></div><div class="welcome-origin-reveal"><span>And it became</span><strong>LIFE <b>OS</b></strong><small>The journey is still being built.</small></div></div>'},
     {k:'ONE SYSTEM. MANY LEVERS.',html:'<h1 class="welcome-title">Everything you need<br><span class="gold">to keep moving.</span></h1><div class="welcome-toolgrid"><div class="welcome-tool"><b>◷</b>Study Tracker</div><div class="welcome-tool"><b>⌁</b>JEE Progress</div><div class="welcome-tool"><b>✦</b>Habit Tracker</div><div class="welcome-tool"><b>↗</b>Analytics</div><div class="welcome-tool"><b>Ⅱ</b>Pomodoro</div><div class="welcome-tool"><b>◇</b>Decision Journal</div><div class="welcome-tool"><b>＋</b>Expense Tracker</div><div class="welcome-tool"><b>▤</b>Flashcards</div></div><p class="welcome-copy">Start with one. Let your own data shape what comes next.</p>'},
@@ -34,7 +34,7 @@
       scene.querySelectorAll('[data-choice]').forEach(function(btn){btn.addEventListener('click',function(){selected=btn.getAttribute('data-choice');scene.querySelectorAll('[data-choice]').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')})})});
       scene.querySelector('.welcome-enter').addEventListener('click',finish);
     } else if(!reduced) {
-      timer=setTimeout(next,step===2?12000:6000);
+      timer=setTimeout(next,step===0?8000:(step===2?12000:6000));
     }
   }
   function next(){if(!root)return;clearTimer();if(step<4){step++;render()}else finish()}
