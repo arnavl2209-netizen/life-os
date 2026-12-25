@@ -23,10 +23,7 @@
   function addUnique(list,value){value=String(value||'').trim();if(value&&!list.some(function(x){return x.toLowerCase()===value.toLowerCase()}))list.push(value)}
   function startSetup(mode){
     clearTimer();setup={mode:mode,stage:0,habits:[],goals:[],subjects:[],exam:'',customHabit:'',customGoal:''};
-    if(mode==='My habits')setup.stage=0;
-    else if(mode==='My goals')setup.stage=1;
-    else if(mode==='My studies')setup.stage=2;
-    else setup.stage=0;
+    setup.stage=0;
     renderSetup();
   }
   function setupStages(){
