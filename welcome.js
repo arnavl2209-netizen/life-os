@@ -107,6 +107,8 @@
   }
   function render(){
     clearTimer();
+    root.querySelector('.welcome-next').style.display='';
+    root.querySelector('.welcome-timeline').style.display='';
     var scene=root.querySelector('.welcome-scene'),s=scenes[step];
     scene.classList.remove('entering');void scene.offsetWidth;scene.classList.add('entering');
     scene.innerHTML='<div class="welcome-kicker">'+s.k+'</div>'+s.html;
@@ -118,6 +120,7 @@
       scene.querySelector('.welcome-enter').textContent='PERSONALISE MY LIFE OS  →';
       scene.querySelector('.welcome-enter').addEventListener('click',function(){startSetup(selected)});
       root.querySelector('.welcome-next').textContent='PERSONALISE  →';
+      root.querySelector('.welcome-next').style.display='none';
     } else if(!reduced) {
       timer=setTimeout(next,step===0?8000:(step===2?12000:6000));
     }
