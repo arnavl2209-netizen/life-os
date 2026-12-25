@@ -75,3 +75,19 @@
 @media(prefers-reduced-motion:reduce){
  .welcome-origin-line,.welcome-origin-question,.welcome-origin-build,.welcome-origin-path>div,.welcome-origin-reveal{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
 }
+
+/* Scene 1 — restrained, Apple-style product reveal */
+.welcome-launch{width:min(820px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0}
+.welcome-launch-eyebrow{font-size:.68rem;letter-spacing:.34em;font-weight:600;color:#a8a49b;opacity:0;animation:launch-fade 1s .35s forwards}
+.welcome-launch-mark{display:flex;align-items:baseline;justify-content:center;gap:.18em;margin:24px 0 8px;font-size:clamp(5rem,17vw,11.5rem);font-weight:650;letter-spacing:-.095em;line-height:.9}
+.welcome-launch-mark span:first-child{color:#f5f3ed;opacity:0;transform:translateY(22px);animation:launch-word 1.25s .65s cubic-bezier(.16,1,.3,1) forwards}
+.welcome-launch-mark span:last-child{color:#e7c66f;opacity:0;transform:translateY(22px);animation:launch-word 1.25s .92s cubic-bezier(.16,1,.3,1) forwards}
+.welcome-launch-line{height:1px;width:min(360px,58vw);margin:28px 0;background:linear-gradient(90deg,transparent,rgba(231,198,111,.7),transparent);transform:scaleX(.2);opacity:0;animation:launch-line 1.1s 1.25s forwards}
+.welcome-launch-tagline{margin:0;color:#a8a49b;font-size:clamp(.96rem,2.2vw,1.2rem);line-height:1.9;letter-spacing:-.015em;opacity:0;animation:launch-fade 1s 1.65s forwards}
+.welcome-launch-tagline strong{font-weight:550;color:#f2eee3}
+.welcome-launch-foot{margin-top:34px;color:#716d65;font-size:.58rem;letter-spacing:.24em;opacity:0;animation:launch-fade 1s 2.15s forwards}
+@keyframes launch-fade{to{opacity:1}}
+@keyframes launch-word{to{opacity:1;transform:translateY(0)}}
+@keyframes launch-line{to{opacity:1;transform:scaleX(1)}}
+@media(max-width:600px){.welcome-launch{padding:12px 0}.welcome-launch-mark{font-size:clamp(4.4rem,21vw,7rem);gap:.16em}.welcome-launch-line{margin:22px 0}.welcome-launch-foot{font-size:.5rem;letter-spacing:.16em}}
+@media(prefers-reduced-motion:reduce){.welcome-launch-eyebrow,.welcome-launch-mark span,.welcome-launch-line,.welcome-launch-tagline,.welcome-launch-foot{animation:none!important;opacity:1!important;transform:none!important}}
