@@ -120,3 +120,8 @@ function reset() {
   document.getElementById('weak').value      = '';
   document.getElementById('subject').value   = 'Physics';
 }
+
+
+// Bind explicitly after the tracker markup has been parsed.
+var logSessionButton = document.getElementById('logSessionBtn');
+if (logSessionButton) logSessionButton.addEventListener('click', save);
