@@ -103,7 +103,7 @@ function render() {
       '</div>' +
       '<div class="entry-footer">' +
         '<div>' +
-          '<span class="subject-badge ' + e.subject + '">' + e.subject + '</span>' +
+          '<span class="subject-badge ' + subjectName + '">' + escapeJEEHTML(subjectName) + '</span>' +
           '<span class="acc-badge ' + accCls + '">' + accLabel + '</span>' +
         '</div>' +
         '<button class="delete-btn" onclick="del(' + safeId + ')">✕</button>' +
