@@ -1,4 +1,12 @@
-var entries = JSON.parse(localStorage.getItem('lifeos_jee')) || [];
+var entries = readJEEEntries();
+function readJEEEntries() {
+  try { var value = JSON.parse(localStorage.getItem('lifeos_jee') || '[]'); return Array.isArray(value) ? value.filter(function(e){ return e && typeof e === 'object'; }) : []; }
+  catch (error) { return []; }
+}
+function persistJEEEntries() {
+  try { localStorage.setItem('lifeos_jee', JSON.stringify(entries)); return true; }
+  catch (error) { return false; }
+}
 render();
 
 function escapeJEEHTML(value) {
@@ -13,11 +21,13 @@ function safeSubject(value) {
 function save() {
   var topic     = document.getElementById('topic').value.trim();
   var subject   = safeSubject(document.getElementById('subject').value);
-  var attempted = parseInt(document.getElementById('attempted').value);
-  var correct   = parseInt(document.getElementById('correct').value);
+  var attemptedRaw = document.getElementById('attempted').value.trim();
+  var attempted = Number(attemptedRaw);
+  var correctRaw = document.getElementById('correct').value.trim();
+  var correct = Number(correctRaw);
   var weak      = document.getElementById('weak').value.trim();
 
-  if (!topic || !attempted || isNaN(correct)) {
+  if (!topic || !attemptedRaw || !correctRaw || !Number.isInteger(attempted) || attempted <= 0 || !Number.isInteger(correct) || correct < 0) {
     alert('Please fill in all fields.');
     return;
   }
@@ -44,14 +54,14 @@ function save() {
   };
 
   entries.push(e);
-  localStorage.setItem('lifeos_jee', JSON.stringify(entries));
+  if (!persistJEEEntries()) { entries.pop(); alert('Could not save this session. Check browser storage and try again.'); return; }
   render();
   reset();
 }
 
 function del(id) {
   entries = entries.filter(function(e){ return e.id !== id; });
-  localStorage.setItem('lifeos_jee', JSON.stringify(entries));
+  persistJEEEntries();
   render();
 }
 
