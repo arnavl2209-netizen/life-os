@@ -10,8 +10,8 @@ function persistJEEEntries() {
 render();
 
 function escapeJEEHTML(value) {
-  return String(value == null ? '' : value).replace(/[&<>\"']/g, function(ch) {
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch];
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
   });
 }
 function safeSubject(value) {
