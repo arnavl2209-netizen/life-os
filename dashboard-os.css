@@ -40,3 +40,35 @@
 .os-command-foot{margin-top:14px}
 @media(max-width:650px){.os-overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.os-command-grid{grid-template-columns:1fr}.os-priority{grid-column:auto}.os-command-head{align-items:flex-start}.os-panel{padding:15px}}
 @media(prefers-reduced-motion:reduce){.os-command-centre *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Command Centre refinements: single dashboard, stronger hierarchy, accessible controls */
+.dashboard-header[hidden],.dash-stats[hidden],.focus-section[hidden]{display:none!important}
+.os-command-head{align-items:center}
+.os-command-head h2{font-size:clamp(1.7rem,3.5vw,2.5rem)}
+.os-command-head p{color:#8e887d}
+.os-refresh,.os-command-bottom button{min-height:40px}
+.os-command-grid{align-items:stretch}
+.os-panel{display:flex;flex-direction:column}
+.os-priority{min-height:150px;justify-content:center}
+.os-priority .os-panel-head{margin-bottom:12px}
+.os-priority h3{max-width:850px;line-height:1.3}
+.os-habit-row>span:nth-child(2),.os-goal-row>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.os-insights{grid-column:1/-1}
+.os-insight-row{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.3fr);gap:4px 14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.05);align-items:center}
+.os-insight-row:first-of-type{border-top:0}
+.os-insight-row>span{font-size:.58rem;letter-spacing:.1em;color:#b49a5b;font-weight:750}
+.os-insight-row>b{font-size:.78rem;color:#e9e1d0;font-weight:650}
+.os-insight-row>small{grid-column:2;color:#77736a;font-size:.65rem}
+.os-data-note{font-size:.55rem!important;color:#706b61!important}
+.os-command-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px}
+.os-command-bottom>span{font-size:.67rem;color:#77736a;line-height:1.5}
+.os-command-bottom button{border:1px solid rgba(201,168,76,.24);border-radius:99px;background:rgba(201,168,76,.06);padding:9px 13px;color:#d8bd76;font:700 .6rem Inter;letter-spacing:.06em;cursor:pointer}
+.os-command-centre a:focus-visible,.os-command-centre button:focus-visible{outline:2px solid #e7c66f;outline-offset:3px}
+.os-command-centre button:hover{filter:brightness(1.12)}
+@media(max-width:650px){
+ .os-insights{grid-column:auto}
+ .os-insight-row{grid-template-columns:1fr;gap:5px}
+ .os-insight-row>small{grid-column:1}
+ .os-command-bottom{align-items:flex-start;flex-direction:column}
+ .os-command-head{align-items:flex-start}
+}
