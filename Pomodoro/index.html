@@ -278,7 +278,11 @@ document.addEventListener('DOMContentLoaded', function() {
   }, 600);
 });
 
-function escapePomoHTML(value) { return String(value == null ? '' : value).replace(/[&<>\"']/g, function(ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]; }); }
+function escapePomoHTML(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch) {
+    return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch];
+  });
+}
 function safePomoSubject(value) { return ['Physics','Chemistry','Maths','Other'].indexOf(value) >= 0 ? value : 'Other'; }
 
 var settings = JSON.parse(localStorage.getItem('pomo_settings')) || { focus:25, short:5, long:15, goal:8 };
