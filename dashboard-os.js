@@ -49,9 +49,8 @@
       '<article class="os-panel"><div class="os-panel-head"><span>ACTIVE GOALS</span><a href="#tools">EXPLORE ↗</a></div>'+goalHtml+'</article>'+
       '<article class="os-panel"><div class="os-panel-head"><span>STUDY & JEE</span><a href="Study-tracker/index.html">STUDY ↗</a></div>'+studyMeta+'<div class="os-learning-stats"><div><b>'+studyAvg+'</b><small>Study depth / 5</small></div><div><b>'+(accuracy===null?'—':accuracy+'%')+'</b><small>Weighted JEE accuracy</small></div><div><b>'+jee.length+'</b><small>Practice sessions</small></div></div>'+subjectMeta+'</article>'+
       '<article class="os-panel os-insights"><div class="os-panel-head"><span>PERSONALISED INSIGHTS</span><span class="os-data-note">FROM SAVED RECORDS</span></div>'+insights.join('')+'</article></div>'+
-      '<div class="os-command-bottom"><span>Your records stay in this browser. Refresh after returning from a tracker to update this view.</span><button type="button" id="osEditSetup">EDIT MY SETUP ↗</button></div>';
+      '<div class="os-command-bottom"><span>Your records stay in this browser. Refresh after returning from a tracker to update this view.</span><a class="os-open-study" href="Study-tracker/index.html">OPEN STUDY TRACKER ↗</a></div>';
     document.getElementById('osRefresh').addEventListener('click',render);
-    document.getElementById('osEditSetup').addEventListener('click',function(){var replay=document.getElementById('welcomeReplay');if(replay)replay.click();else window.location.hash='tools'});
     root.style.display='block';root.classList.add('show');
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();

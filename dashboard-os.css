@@ -72,3 +72,6 @@
  .os-command-bottom{align-items:flex-start;flex-direction:column}
  .os-command-head{align-items:flex-start}
 }
+
+.os-command-bottom .os-open-study{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid rgba(201,168,76,.24);border-radius:99px;background:rgba(201,168,76,.06);padding:9px 13px;color:#d8bd76;font:700 .6rem Inter;letter-spacing:.06em;text-decoration:none}
+.os-command-bottom .os-open-study:focus-visible{outline:2px solid #e7c66f;outline-offset:3px}
