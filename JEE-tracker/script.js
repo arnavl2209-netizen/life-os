@@ -1,9 +1,18 @@
 var entries = JSON.parse(localStorage.getItem('lifeos_jee')) || [];
 render();
 
+function escapeJEEHTML(value) {
+  return String(value == null ? '' : value).replace(/[&<>\"']/g, function(ch) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch];
+  });
+}
+function safeSubject(value) {
+  return ['Physics','Chemistry','Maths','Other'].indexOf(value) >= 0 ? value : 'Other';
+}
+
 function save() {
   var topic     = document.getElementById('topic').value.trim();
-  var subject   = document.getElementById('subject').value;
+  var subject   = safeSubject(document.getElementById('subject').value);
   var attempted = parseInt(document.getElementById('attempted').value);
   var correct   = parseInt(document.getElementById('correct').value);
   var weak      = document.getElementById('weak').value.trim();
@@ -81,8 +90,8 @@ function render() {
     div.className = 'entry';
     div.innerHTML =
       '<div class="entry-top">' +
-        '<div class="entry-topic">' + e.topic + '</div>' +
-        '<div class="entry-date">' + e.date + ' · ' + e.time + '</div>' +
+        '<div class="entry-topic">' + escapeJEEHTML(e.topic) + '</div>' +
+        '<div class="entry-date">' + escapeJEEHTML(e.date) + ' · ' + escapeJEEHTML(e.time) + '</div>' +
       '</div>' +
       '<div class="entry-scores">' +
         'Attempted <b>' + e.attempted + '</b> &nbsp; ' +
@@ -96,7 +105,7 @@ function render() {
         '</div>' +
         '<button class="delete-btn" onclick="del(' + e.id + ')">✕</button>' +
       '</div>' +
-      (e.weak ? '<div style="margin-top:8px;font-size:0.8rem;color:#555;">⚠️ Weak: ' + e.weak + '</div>' : '');
+      (e.weak ? '<div style="margin-top:8px;font-size:0.8rem;color:#555;">⚠️ Weak: ' + escapeJEEHTML(e.weak) + '</div>' : '');
     log.appendChild(div);
   });
 }
