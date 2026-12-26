@@ -81,6 +81,9 @@ function render() {
   document.getElementById('statBest').textContent      = best.topic;
 
   entries.slice().reverse().forEach(function(e) {
+    var safeId = Number(e && e.id);
+    if (!Number.isFinite(safeId)) return;
+    var subjectName = safeSubject(e.subject);
     var accCls, accLabel;
     if      (e.accuracy >= 70) { accCls = 'acc-high'; accLabel = '🟢 ' + e.accuracy + '%'; }
     else if (e.accuracy >= 50) { accCls = 'acc-mid';  accLabel = '🟡 ' + e.accuracy + '%'; }
@@ -103,7 +106,7 @@ function render() {
           '<span class="subject-badge ' + e.subject + '">' + e.subject + '</span>' +
           '<span class="acc-badge ' + accCls + '">' + accLabel + '</span>' +
         '</div>' +
-        '<button class="delete-btn" onclick="del(' + e.id + ')">✕</button>' +
+        '<button class="delete-btn" onclick="del(' + safeId + ')">✕</button>' +
       '</div>' +
       (e.weak ? '<div style="margin-top:8px;font-size:0.8rem;color:#555;">⚠️ Weak: ' + escapeJEEHTML(e.weak) + '</div>' : '');
     log.appendChild(div);
