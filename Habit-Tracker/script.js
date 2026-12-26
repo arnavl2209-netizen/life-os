@@ -43,7 +43,7 @@ function render() {
         '<div class="habit-name">' + escapeHabitHTML(h.name) + '</div>' +
         '<div class="habit-streak">Streak: <span>' + h.streak + ' days</span></div>' +
       '</div>' +
-      '<button class="habit-delete" onclick="deleteHabit(' + h.id + ')">✕</button>';
+      '<button class="habit-delete" onclick="deleteHabit(' + safeId + ')">✕</button>';
     list.appendChild(div);
   });
 
