@@ -1,0 +1,74 @@
+/* Life OS Command Centre */
+.os-command-centre{margin-top:24px;padding-top:24px;border-top:1px solid rgba(201,168,76,.14);color:#eee9dd}
+.os-command-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.os-command-kicker{font-size:.62rem;letter-spacing:.2em;color:#c9a84c;font-weight:800}
+.os-command-head h2{font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.055em;margin-top:7px;color:#f3eee2}
+.os-command-head p{font-size:.82rem;color:#77736a;margin-top:5px}
+.os-refresh{border:1px solid rgba(201,168,76,.25);border-radius:99px;background:rgba(201,168,76,.06);color:#d8bd76;padding:9px 14px;font:600 .68rem Inter;cursor:pointer}
+.os-overview-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.os-overview-stats>div{padding:15px;border:1px solid rgba(255,255,255,.065);border-radius:13px;background:rgba(255,255,255,.025)}
+.os-overview-stats strong{display:block;font-size:1.55rem;letter-spacing:-.04em;color:#e7c66f}
+.os-overview-stats span{display:block;margin-top:4px;color:#77736a;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em}
+.os-command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.os-panel{min-width:0;padding:18px;border:1px solid rgba(201,168,76,.13);border-radius:15px;background:linear-gradient(145deg,rgba(201,168,76,.045),rgba(255,255,255,.018))}
+.os-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.os-panel-head span{font-size:.62rem;letter-spacing:.13em;color:#c9a84c;font-weight:800}
+.os-panel-head a{font-size:.58rem;letter-spacing:.08em;color:#77736a;text-decoration:none}
+.os-panel-head a:hover{color:#e7c66f}
+.os-panel-metric{font-size:1.45rem;font-weight:750;color:#f1e8d2}
+.os-panel-metric small{font-size:.68rem;font-weight:500;color:#77736a}
+.os-progress{height:4px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 12px}
+.os-progress i{display:block;height:100%;background:linear-gradient(90deg,#9d792f,#f0d27d);border-radius:10px}
+.os-habit-row,.os-goal-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid rgba(255,255,255,.045);font-size:.78rem;color:#d8d1c3}
+.os-habit-row small,.os-goal-row small{margin-left:auto;color:#77736a;font-size:.55rem;letter-spacing:.08em}
+.os-status{width:19px;height:19px;display:grid;place-items:center;border:1px solid rgba(201,168,76,.3);border-radius:50%;color:#c9a84c}
+.os-status.done{background:rgba(201,168,76,.2);color:#f4d77f}
+.os-goal-mark{color:#d6b65e}
+.os-empty{display:flex;flex-direction:column;gap:7px;padding:8px 0;color:#8d877b;font-size:.75rem;line-height:1.5}
+.os-empty b{color:#e8dfcc;font-size:.85rem}
+.os-empty a{color:#d8b95f;text-decoration:none;font-weight:700;margin-top:3px}
+.os-priority{grid-column:1/-1;background:linear-gradient(110deg,rgba(201,168,76,.09),rgba(255,255,255,.018))}
+.os-priority h3{font-size:clamp(1.1rem,2.6vw,1.6rem);letter-spacing:-.035em;color:#f1e7d1;margin:4px 0 7px}
+.os-priority p,.os-command-foot{font-size:.7rem;color:#77736a;line-height:1.6}
+.os-learning-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.os-learning-stats>div{padding:10px 8px;border-radius:10px;background:rgba(255,255,255,.03)}
+.os-learning-stats b{display:block;font-size:1.1rem;color:#e7c66f}
+.os-learning-stats small{display:block;margin-top:4px;font-size:.58rem;color:#827c70}
+.os-study-exam{font-size:.8rem;color:#eee2c7;margin-bottom:8px}
+.os-subjects{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.os-subjects span{padding:6px 9px;border:1px solid rgba(201,168,76,.2);border-radius:99px;color:#cfc3a6;font-size:.62rem}
+.os-command-foot{margin-top:14px}
+@media(max-width:650px){.os-overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.os-command-grid{grid-template-columns:1fr}.os-priority{grid-column:auto}.os-command-head{align-items:flex-start}.os-panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){.os-command-centre *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Command Centre refinements: single dashboard, stronger hierarchy, accessible controls */
+.dashboard-header[hidden],.dash-stats[hidden],.focus-section[hidden]{display:none!important}
+.os-command-head{align-items:center}
+.os-command-head h2{font-size:clamp(1.7rem,3.5vw,2.5rem)}
+.os-command-head p{color:#8e887d}
+.os-refresh,.os-command-bottom button{min-height:40px}
+.os-command-grid{align-items:stretch}
+.os-panel{display:flex;flex-direction:column}
+.os-priority{min-height:150px;justify-content:center}
+.os-priority .os-panel-head{margin-bottom:12px}
+.os-priority h3{max-width:850px;line-height:1.3}
+.os-habit-row>span:nth-child(2),.os-goal-row>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.os-insights{grid-column:1/-1}
+.os-insight-row{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.3fr);gap:4px 14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.05);align-items:center}
+.os-insight-row:first-of-type{border-top:0}
+.os-insight-row>span{font-size:.58rem;letter-spacing:.1em;color:#b49a5b;font-weight:750}
+.os-insight-row>b{font-size:.78rem;color:#e9e1d0;font-weight:650}
+.os-insight-row>small{grid-column:2;color:#77736a;font-size:.65rem}
+.os-data-note{font-size:.55rem!important;color:#706b61!important}
+.os-command-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px}
+.os-command-bottom>span{font-size:.67rem;color:#77736a;line-height:1.5}
+.os-command-bottom button{border:1px solid rgba(201,168,76,.24);border-radius:99px;background:rgba(201,168,76,.06);padding:9px 13px;color:#d8bd76;font:700 .6rem Inter;letter-spacing:.06em;cursor:pointer}
+.os-command-centre a:focus-visible,.os-command-centre button:focus-visible{outline:2px solid #e7c66f;outline-offset:3px}
+.os-command-centre button:hover{filter:brightness(1.12)}
+@media(max-width:650px){
+ .os-insights{grid-column:auto}
+ .os-insight-row{grid-template-columns:1fr;gap:5px}
+ .os-insight-row>small{grid-column:1}
+ .os-command-bottom{align-items:flex-start;flex-direction:column}
+ .os-command-head{align-items:flex-start}
+}

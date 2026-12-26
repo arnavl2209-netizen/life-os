@@ -19,23 +19,31 @@ if (todayLog.date !== today) {
 
 render();
 
+function escapeHabitHTML(value) {
+  return String(value == null ? '' : value).replace(/[&<>\"']/g, function(ch) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch];
+  });
+}
+
 function render() {
   var list  = document.getElementById('habitList');
   list.innerHTML = '';
 
   habits.forEach(function(h) {
+    var safeId = Number(h && h.id);
+    if (!Number.isFinite(safeId)) return;
     var isDone = todayLog.done.indexOf(h.id) !== -1;
     var div = document.createElement('div');
     div.className = 'habit-card' + (isDone ? ' done' : '');
     div.innerHTML =
-      '<div class="habit-check" onclick="toggle(' + h.id + ')">' +
+      '<div class="habit-check" onclick="toggle(' + safeId + ')">' +
         (isDone ? '✓' : '') +
       '</div>' +
       '<div class="habit-info">' +
-        '<div class="habit-name">' + h.name + '</div>' +
+        '<div class="habit-name">' + escapeHabitHTML(h.name) + '</div>' +
         '<div class="habit-streak">Streak: <span>' + h.streak + ' days</span></div>' +
       '</div>' +
-      '<button class="habit-delete" onclick="deleteHabit(' + h.id + ')">✕</button>';
+      '<button class="habit-delete" onclick="deleteHabit(' + safeId + ')">✕</button>';
     list.appendChild(div);
   });
 
@@ -87,8 +95,8 @@ function updateStreaks() {
     var div = document.createElement('div');
     div.className = 'streak-item';
     div.innerHTML =
-      '<span class="streak-name">' + h.name + '</span>' +
-      '<span class="streak-count">🔥 ' + h.streak + ' days</span>';
+      '<span class="streak-name">' + escapeHabitHTML(h.name) + '</span>' +
+      '<span class="streak-count">🔥 ' + (Number(h.streak) || 0) + ' days</span>';
     slist.appendChild(div);
   });
 }
