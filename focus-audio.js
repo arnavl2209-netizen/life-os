@@ -1,0 +1,14 @@
+/* Life OS Focus Audio — original, procedurally generated ambient soundscapes. */
+(function(){
+  var choices=[['off','Off'],['piano','Soft piano'],['rain','Rain'],['brown','Brown noise']];
+  var ctx=null,master=null,nodes=[],active='off',timer=null,step=0;
+  function context(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);}if(ctx.state==='suspended')ctx.resume();return ctx;}
+  function stop(){if(timer){clearInterval(timer);timer=null;}nodes.forEach(function(n){try{n.stop?n.stop():null;}catch(e){}try{n.disconnect();}catch(e){}});nodes=[];active='off';}
+  function noise(type){var c=context();if(!c)return;var size=2*c.sampleRate,buf=c.createBuffer(1,size,c.sampleRate),d=buf.getChannelData(0),last=0;for(var i=0;i<size;i++){var w=Math.random()*2-1;last=type==='brown'?(last+.02*w)/1.02:last;d[i]=type==='brown'?last*3.5:w;}var src=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain();src.buffer=buf;src.loop=true;filter.type='lowpass';filter.frequency.value=type==='brown'?380:1100;gain.gain.value=type==='brown'?.28:.17;src.connect(filter);filter.connect(gain);gain.connect(master);src.start();nodes.push(src,filter,gain);}
+  function piano(){var c=context();if(!c)return;var seq=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];function note(){if(active!=='piano')return;var chord=seq[step++%seq.length];chord.forEach(function(f,j){var o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sine';o.frequency.value=f*(j===2?2:1);lp.type='lowpass';lp.frequency.value=950;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.linearRampToValueAtTime(.045,c.currentTime+.8);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+5.5);o.connect(lp);lp.connect(g);g.connect(master);o.start();o.stop(c.currentTime+5.6);nodes.push(o,lp,g);});}note();timer=setInterval(note,4800);}
+  function play(kind){stop();if(kind==='off')return;active=kind;var c=context();if(!c){active='off';return;}if(kind==='rain'||kind==='brown')noise(kind);if(kind==='piano')piano();}
+  function render(){document.querySelectorAll('[data-focus-audio-options]').forEach(function(host){host.innerHTML='';choices.forEach(function(item){var b=document.createElement('button');b.type='button';b.className='audio-choice';b.textContent=item[1];b.setAttribute('aria-pressed',item[0]===active?'true':'false');b.addEventListener('click',function(){play(item[0]);render();try{localStorage.setItem('lifeos_focus_audio',item[0]);}catch(e){}});host.appendChild(b);});});}
+  try{var saved=localStorage.getItem('lifeos_focus_audio');if(saved&&choices.some(function(c){return c[0]===saved;}))active='off';}catch(e){}
+  render();
+  document.addEventListener('visibilitychange',function(){if(ctx&&ctx.state==='suspended'&&!document.hidden)ctx.resume();});
+})();
