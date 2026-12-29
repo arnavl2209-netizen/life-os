@@ -1,4 +1,4 @@
-var CACHE = 'lifeos-v30';
+var CACHE = 'lifeos-v31';
 var BASE = '/life-os/';
 var FOLDERS = [
   'Study-tracker', 'Journal-tracker', 'JEE-tracker', 'Habit-Tracker',
@@ -6,7 +6,7 @@ var FOLDERS = [
 ];
 var CHART = 'https://cdn.jsdelivr.net/npm/chart.js';
 
-var FILES = [BASE, BASE + 'index.html', BASE + 'tool-theme.css', BASE + 'motion.js', BASE + 'AI-Assistant/config.js', 'Data-Vault/index.html', 'Data-Vault/backup.js', 'welcome.css', 'welcome.js', 'dashboard-os.css', 'dashboard-os.js'];
+var FILES = [BASE, BASE + 'index.html', BASE + 'tool-theme.css', BASE + 'motion.js', BASE + 'AI-Assistant/config.js', 'Data-Vault/index.html', 'Data-Vault/backup.js', 'welcome.css', 'welcome.js', 'dashboard-os.css', 'dashboard-os.js', 'focus-audio.js'];
 FOLDERS.forEach(function(f) {
   FILES.push(BASE + f + '/index.html');
   FILES.push(BASE + f + '/style.css');
