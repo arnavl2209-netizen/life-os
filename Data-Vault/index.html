@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>Data Vault — Life OS</title>
+<link rel="stylesheet" href="../tool-theme.css">
+<style>
+:root{color-scheme:dark;--gold:#d8b95f;--muted:#999}
+*{box-sizing:border-box}body{margin:0;background:#08090b;color:#f3f0e8;font-family:Inter,system-ui,sans-serif;min-height:100vh}
+main{width:min(920px,calc(100% - 32px));margin:0 auto;padding:34px 0 70px}
+a{color:var(--gold);text-decoration:none}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:42px}.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--gold)}
+.kicker{font-size:.68rem;letter-spacing:2px;color:var(--gold);font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(2.3rem,7vw,4rem);letter-spacing:-.06em;margin:12px 0}.intro{color:#a8a8a8;line-height:1.75;max-width:680px}
+.panel{margin-top:26px;padding:clamp(20px,4vw,30px);border:1px solid rgba(216,185,95,.2);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.panel h2{font-size:1.1rem;margin:0 0 8px}.muted{color:var(--muted);font-size:.86rem;line-height:1.65}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.btn{border:1px solid rgba(216,185,95,.45);border-radius:11px;padding:12px 17px;background:rgba(216,185,95,.1);color:#f2df9d;font-weight:800;cursor:pointer;font:inherit;font-size:.85rem}.btn.primary{background:var(--gold);color:#101010;border-color:var(--gold)}.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=file],select{max-width:100%;padding:11px;border-radius:10px;background:#111318;border:1px solid #343434;color:#eee}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:15px}.notice{margin-top:18px;padding:13px 15px;border-radius:12px;background:rgba(255,255,255,.04);color:#b9bbc1;font-size:.82rem;line-height:1.6}.notice.warn{border:1px solid rgba(224,170,75,.25);color:#e6d4a0}.status{min-height:24px;margin-top:15px;color:#d9c477;font-size:.86rem;line-height:1.6}.preview{display:none;margin-top:18px;padding:15px;border-radius:12px;background:#0d0e10;border:1px solid #292929}.preview.show{display:block}.preview ul{columns:2;padding-left:20px;color:#aaa;font-size:.8rem;line-height:1.8}
+label{font-size:.82rem;color:#bbb}.footer{margin-top:30px;color:#777;font-size:.78rem;line-height:1.7}
+@media(max-width:560px){.preview ul{columns:1}.top{margin-bottom:30px}}
+</style>
+</head>
+<body><main>
+<header class="top"><a class="brand" href="../index.html">LIFE <span>OS</span></a><a href="../index.html">← Workspace</a></header>
+<div class="kicker">YOUR DATA · YOUR CONTROL</div><h1>Data Vault</h1>
+<p class="intro">Create a portable copy of your Life OS records, or restore them from a backup file. Your backup is processed in this browser—nothing is uploaded to a server.</p>
+<section class="panel">
+<h2>Export a backup</h2><p class="muted">Download a versioned JSON file containing supported Life OS records and preferences from this browser.</p>
+<div class="actions"><button class="btn primary" id="exportBtn">↓ Export backup</button></div>
+<div class="notice">For moving to another device, download the file here and import it there. Life OS does not currently sync data between devices.</div>
+</section>
+<section class="panel">
+<h2>Restore from a backup</h2><p class="muted">Choose a Life OS JSON backup. It will be checked and previewed before any saved data is changed.</p>
+<div class="row"><input id="backupFile" type="file" accept=".json,application/json" aria-label="Choose Life OS backup file"></div>
+<div class="preview" id="preview"><strong id="previewTitle">Backup preview</strong><p class="muted" id="previewMeta"></p><ul id="previewList"></ul>
+<div class="row"><label for="restoreMode">Restore mode</label><select id="restoreMode"><option value="replace">Replace current data</option><option value="merge">Merge with current data</option></select></div>
+<div class="notice warn">A safety snapshot of the current browser data is saved locally before restore. Keep your exported backup file somewhere safe too.</div>
+<div class="actions"><button class="btn primary" id="restoreBtn" disabled>Restore backup</button><button class="btn" id="cancelBtn">Cancel</button></div></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>Backup reminders</h2><p class="muted">Choose how often this browser should remind you to export a backup. This is an in-app reminder; it cannot alert you while Life OS is closed.</p>
+<div class="row"><label for="reminderDays">Remind me</label><select id="reminderDays"><option value="0">Never</option><option value="7">Every week</option><option value="30">Every month</option><option value="90">Every 3 months</option></select><span class="muted" id="reminderStatus"></span></div>
+<div class="notice" id="reminderNotice"></div>
+</section>
+<p class="footer">Privacy note: backups may contain personal journal entries, goals, study records and expense data. Store the downloaded file somewhere private. Do not share it publicly.</p>
+</main><script src="backup.js"></script></body></html>
