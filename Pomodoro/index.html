@@ -165,7 +165,8 @@
   </style>
   <style>
     .focus-promise,.focus-audio{background:#111;border:1px solid #29251a;border-radius:16px;padding:18px;margin-bottom:14px}.focus-promise h2,.focus-audio h2{font-size:.85rem;color:#c9a84c;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}.focus-promise p{color:#888;font-size:.82rem;line-height:1.6;margin-bottom:10px}.focus-promise input{width:100%;padding:12px;background:#080808;border:1px solid #333;border-radius:10px;color:#eee;margin:6px 0 10px}.promise-line{color:#c9a84c;font-size:.82rem;line-height:1.5}.audio-options{display:flex;flex-wrap:wrap;gap:8px}.audio-choice{border:1px solid #393327;background:#090909;color:#bbb;border-radius:20px;padding:8px 13px;cursor:pointer}.audio-choice[aria-pressed=true]{background:#c9a84c;color:#090909;border-color:#c9a84c;font-weight:700}.audio-note{color:#777;font-size:.72rem;margin-top:10px;line-height:1.5}.focus-exit{position:fixed;inset:0;background:#000c;z-index:500;display:none;align-items:center;justify-content:center;padding:20px}.focus-exit.show{display:flex}.focus-exit-card{max-width:360px;width:100%;background:#151515;border:1px solid #55451e;border-radius:18px;padding:24px;text-align:center}.focus-exit-card h2{color:#e5c66c;margin-bottom:9px}.focus-exit-card p{color:#aaa;font-size:.88rem;line-height:1.6;margin-bottom:16px}.focus-exit-card button{padding:11px 15px;border-radius:10px;border:1px solid #c9a84c;background:#c9a84c;color:#080808;font-weight:700;margin:4px;cursor:pointer}.focus-exit-card button.secondary{background:transparent;color:#c9a84c}
-</style>\n  <link rel="stylesheet" href="../tool-theme.css">
+</style>
+  <link rel="stylesheet" href="../tool-theme.css">
 </head>
 <body class="tool-pomodoro">
 
@@ -183,7 +184,9 @@
   <h1>⏱ Pomodoro Timer</h1>
   <p class="subtitle">Focus. Log. Repeat.</p>
 
-  <section class="focus-promise"><h2>✦ Focus Promise</h2><p>Decide what matters before the clock starts. This is a commitment, not a lock.</p><input id="focusTask" type="text" maxlength="120" placeholder="What will you work on this session?"><div class="promise-line" id="promiseLine">“I will give this session my attention, one step at a time.”</div></section>\n  <section class="focus-audio"><h2>♫ Focus atmosphere</h2><div class="audio-options" data-focus-audio-options></div><p class="audio-note">Original ambient sounds: gentle piano, rainfall and soft brown noise. Tap to start audio; browser background playback depends on your device.</p></section>\n  <div class="timer-card">
+  <section class="focus-promise"><h2>✦ Focus Promise</h2><p>Decide what matters before the clock starts. This is a commitment, not a lock.</p><input id="focusTask" type="text" maxlength="120" placeholder="What will you work on this session?"><div class="promise-line" id="promiseLine">“I will give this session my attention, one step at a time.”</div></section>
+  <section class="focus-audio"><h2>♫ Focus atmosphere</h2><div class="audio-options" data-focus-audio-options></div><p class="audio-note">Original ambient sounds: gentle piano, rainfall and soft brown noise. Tap to start audio; browser background playback depends on your device.</p></section>
+  <div class="timer-card">
     <div class="mode-tabs">
       <button class="mode-btn active" id="btnFocus" onclick="setMode('focus')">Focus</button>
       <button class="mode-btn" id="btnShort" onclick="setMode('short')">Short Break</button>
@@ -250,7 +253,8 @@
   </div>
 </div>
 
-<div class="focus-exit" id="focusExit"><div class="focus-exit-card"><h2>Keep your promise?</h2><p id="exitPromptText">You planned to focus on this task. Is this interruption important right now?</p><button type="button" id="continueFocus">Continue focus</button><button type="button" class="secondary" id="pauseFocus">Pause session</button><button type="button" class="secondary" id="endFocus">End session</button></div></div>\n<div class="modal-overlay" id="modalOverlay">
+<div class="focus-exit" id="focusExit"><div class="focus-exit-card"><h2>Keep your promise?</h2><p id="exitPromptText">You planned to focus on this task. Is this interruption important right now?</p><button type="button" id="continueFocus">Continue focus</button><button type="button" class="secondary" id="pauseFocus">Pause session</button><button type="button" class="secondary" id="endFocus">End session</button></div></div>
+<div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-title">🎯 Session Complete!</div>
     <p class="modal-sub">What did you study?</p>
@@ -302,7 +306,10 @@ var mode     = 'focus';
 var running  = false;
 var seconds  = settings.focus * 60;
 var session  = 0;
-var ticker   = null;\nvar endAt = 0;\nvar focusTask = '';\nvar promiseAccepted = false;
+var ticker   = null;
+var endAt = 0;
+var focusTask = '';
+var promiseAccepted = false;
 
 document.getElementById('focusMin').value  = settings.focus;
 document.getElementById('shortMin').value  = settings.short;
@@ -341,12 +348,17 @@ function startTimer() {
   btn.textContent = '⏸ Pause';
   btn.classList.add('pause');
   document.getElementById('timerDisplay').classList.add('running');
-  ticker = setInterval(tick, 500);\n  persistTimerState();
+  endAt = Date.now() + seconds * 1000;
+  ticker = setInterval(tick, 250);
+  persistTimerState();
 }
 
 function pauseTimer() {
+  if (running && endAt) seconds = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
   running = false;
+  endAt = 0;
   clearInterval(ticker);
+  persistTimerState();
   var btn = document.getElementById('startBtn');
   btn.textContent = '▶ Resume';
   btn.classList.add('pause');
@@ -355,7 +367,10 @@ function pauseTimer() {
 function resetTimer() {
   clearInterval(ticker);
   running  = false;
-  seconds  = getModeSeconds(mode);\n  endAt = 0;\n  promiseAccepted = false;\n  persistTimerState();
+  seconds  = getModeSeconds(mode);
+  endAt = 0;
+  promiseAccepted = false;
+  persistTimerState();
   var btn  = document.getElementById('startBtn');
   btn.textContent = '▶ Start';
   btn.classList.remove('pause');
@@ -370,6 +385,7 @@ function skipSession() {
 }
 
 function tick() {
+  if (running && endAt) seconds = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
   if (seconds <= 0) {
     clearInterval(ticker);
     running = false;
@@ -405,6 +421,8 @@ function onSessionEnd(completed) {
 function setMode(m) {
   mode    = m;
   running = false;
+  endAt = 0;
+  persistTimerState();
   seconds = getModeSeconds(m);
   clearInterval(ticker);
 
@@ -425,6 +443,7 @@ function setMode(m) {
 
   renderTimer();
   renderDots();
+  persistTimerState();
 }
 
 function getModeSeconds(m) {
@@ -518,7 +537,19 @@ function renderLog() {
   });
 }
 
-function renderAll() { renderTimer(); renderDots(); renderStats(); renderLog(); }\n\nfunction persistTimerState() { try { localStorage.setItem('pomo_active_timer', JSON.stringify({mode:mode,seconds:seconds,running:running,endAt:endAt,task:focusTask})); } catch(e) {} }\nfunction restoreTimerState() { try { var saved=JSON.parse(localStorage.getItem('pomo_active_timer')||'null'); if(!saved)return; if(saved.running && saved.endAt && saved.endAt>Date.now()){ mode=saved.mode||'focus'; seconds=Math.max(0,Math.ceil((saved.endAt-Date.now())/1000)); running=true; endAt=saved.endAt; focusTask=saved.task||''; promiseAccepted=!!focusTask; document.getElementById('focusTask').value=focusTask; document.getElementById('promiseLine').textContent=focusTask?'“I will focus on '+focusTask+' and take distractions one choice at a time.”':'“I will give this session my attention, one step at a time.”'; document.getElementById('startBtn').textContent='⏸ Pause'; document.getElementById('startBtn').classList.add('pause'); document.getElementById('timerDisplay').classList.add('running'); ticker=setInterval(tick,500); renderTimer(); } } catch(e) {} }\nrestoreTimerState();\ndocument.addEventListener('visibilitychange',function(){if(running&&endAt){seconds=Math.max(0,Math.ceil((endAt-Date.now())/1000));renderTimer();if(seconds===0)tick();} if(!document.hidden&&running&&mode==='focus'&&focusTask){document.getElementById('exitPromptText').textContent='Welcome back. You planned to focus on '+focusTask+'. Ready to continue?';document.getElementById('focusExit').classList.add('show');}});\nwindow.addEventListener('pagehide',persistTimerState);\ndocument.getElementById('startBtn').addEventListener('click',function(){if('Notification'in window&&Notification.permission==='default'&&mode==='focus')Notification.requestPermission().catch(function(){});});\ndocument.getElementById('focusTask').addEventListener('input',function(){if(!promiseAccepted)focusTask=this.value.trim();});\ndocument.getElementById('endFocus').addEventListener('click',function(){document.getElementById('focusExit').classList.remove('show');resetTimer();promiseAccepted=false;});\ndocument.getElementById('pauseFocus').addEventListener('click',function(){document.getElementById('focusExit').classList.remove('show');pauseTimer();});\ndocument.getElementById('continueFocus').addEventListener('click',function(){document.getElementById('focusExit').classList.remove('show');});\nwindow.addEventListener('blur',function(){if(running&&mode==='focus'){document.getElementById('exitPromptText').textContent='You planned to focus on '+(focusTask||'your task')+'. When you return, choose whether to continue, pause or end.';}});
+function renderAll() { renderTimer(); renderDots(); renderStats(); renderLog(); }
+
+function persistTimerState() { try { localStorage.setItem('pomo_active_timer', JSON.stringify({mode:mode,seconds:seconds,running:running,endAt:endAt,task:focusTask})); } catch(e) {} }
+function restoreTimerState() { try { var saved=JSON.parse(localStorage.getItem('pomo_active_timer')||'null'); if(!saved)return; if(saved.running && saved.endAt && saved.endAt>Date.now()){ mode=saved.mode||'focus'; seconds=Math.max(0,Math.ceil((saved.endAt-Date.now())/1000)); running=true; endAt=saved.endAt; focusTask=saved.task||''; promiseAccepted=!!focusTask; document.getElementById('focusTask').value=focusTask; document.getElementById('promiseLine').textContent=focusTask?'“I will focus on '+focusTask+' and take distractions one choice at a time.”':'“I will give this session my attention, one step at a time.”'; document.getElementById('startBtn').textContent='⏸ Pause'; document.getElementById('startBtn').classList.add('pause'); document.getElementById('timerDisplay').classList.add('running'); ticker=setInterval(tick,500); renderTimer(); } } catch(e) {} }
+restoreTimerState();
+document.addEventListener('visibilitychange',function(){if(running&&endAt){seconds=Math.max(0,Math.ceil((endAt-Date.now())/1000));renderTimer();if(seconds===0)tick();} if(!document.hidden&&running&&mode==='focus'&&focusTask){document.getElementById('exitPromptText').textContent='Welcome back. You planned to focus on '+focusTask+'. Ready to continue?';document.getElementById('focusExit').classList.add('show');}});
+window.addEventListener('pagehide',persistTimerState);
+document.getElementById('startBtn').addEventListener('click',function(){if('Notification'in window&&Notification.permission==='default'&&mode==='focus')Notification.requestPermission().catch(function(){});});
+document.getElementById('focusTask').addEventListener('input',function(){if(!promiseAccepted)focusTask=this.value.trim();});
+document.getElementById('endFocus').addEventListener('click',function(){document.getElementById('focusExit').classList.remove('show');resetTimer();promiseAccepted=false;});
+document.getElementById('pauseFocus').addEventListener('click',function(){document.getElementById('focusExit').classList.remove('show');pauseTimer();});
+document.getElementById('continueFocus').addEventListener('click',function(){document.getElementById('focusExit').classList.remove('show');});
+window.addEventListener('blur',function(){if(running&&mode==='focus'){document.getElementById('exitPromptText').textContent='You planned to focus on '+(focusTask||'your task')+'. When you return, choose whether to continue, pause or end.';}});
 </script>
 <script>
 (function(){
@@ -564,6 +595,7 @@ var transition=document.createElement('div');transition.className='os-transition
 top.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduce)return;e.preventDefault();transition.classList.add('active');outer.classList.add('os-leaving');setTimeout(function(){location.href=a.href;},250);});});
 })();
 </script>
-  <script src="../focus-audio.js"></script>\n  <script src="../motion.js"></script>
+  <script src="../focus-audio.js"></script>
+  <script src="../motion.js"></script>
 </body>
 </html>
