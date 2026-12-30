@@ -26,6 +26,8 @@
     var weakTopic=jee.filter(function(e){return Number(e.accuracy)<60}).sort(function(a,b){return Number(a.accuracy)-Number(b.accuracy)})[0];
     var nextHabit=habits.find(function(h){return h&&done.indexOf(h.id)===-1});
     var priority=weakTopic?'Revisit '+weakTopic.topic+' — '+weakTopic.accuracy+'% accuracy':(nextHabit?'Complete '+String(nextHabit.name||'one habit')+' today':(activeGoals.length?'Choose one small action for '+(activeGoals[0].title||activeGoals[0].name||'your active goal'):'Add a goal or habit to give your day direction.'));
+    var priorityHref=weakTopic?'JEE-tracker/index.html':(nextHabit?'Habit-Tracker/index.html':'#tools');
+    var priorityAction=weakTopic?'OPEN JEE TRACKER ↗':(nextHabit?'OPEN HABITS ↗':'EXPLORE TOOLS ↗');
     var insights=[];
     if(weakTopic)insights.push('<div class="os-insight-row"><span>TOPIC TO REVIEW</span><b>'+esc(weakTopic.topic)+'</b><small>'+esc(weakTopic.subject||'JEE')+' · '+Number(weakTopic.accuracy)+'% accuracy</small></div>');
     if(weakest)insights.push('<div class="os-insight-row"><span>SUBJECT PERFORMANCE</span><b>'+esc(weakest.name)+' · '+weakest.accuracy+'%</b><small>Weighted across '+weakest.attempted+' attempted questions</small></div>');
@@ -44,7 +46,7 @@
     var oldFocus=root.querySelector('.focus-section');if(oldFocus)oldFocus.hidden=true;
     var date=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
     area.innerHTML='<div class="os-command-head"><div><span class="os-command-kicker">YOUR PERSONAL SYSTEM</span><h2>Command Centre</h2><p>'+date+' · One clear view of what matters now.</p></div><button type="button" class="os-refresh" id="osRefresh">↻ Refresh</button></div>'+stats+
-      '<div class="os-command-grid"><article class="os-panel os-priority"><div class="os-panel-head"><span>✧ TODAY\'S PRIORITY</span><a href="JEE-tracker/index.html">OPEN TRACKER ↗</a></div><h3>'+esc(priority)+'</h3><p>Suggested from your saved activity. You stay in control of what to do next.</p></article>'+
+      '<div class="os-command-grid"><article class="os-panel os-priority"><div class="os-panel-head"><span>✧ TODAY\'S PRIORITY</span><a href="'+priorityHref+'">'+priorityAction+'</a></div><h3>'+esc(priority)+'</h3><p>Suggested from your saved activity. You stay in control of what to do next.</p></article>'+
       '<article class="os-panel"><div class="os-panel-head"><span>DAILY HABITS</span><a href="Habit-Tracker/index.html">OPEN ↗</a></div><div class="os-panel-metric">'+completed+' <small>/ '+habits.length+' complete</small></div><div class="os-progress"><i style="width:'+(habits.length?Math.round(completed/habits.length*100):0)+'%"></i></div>'+habitHtml+'</article>'+
       '<article class="os-panel"><div class="os-panel-head"><span>ACTIVE GOALS</span><a href="#tools">EXPLORE ↗</a></div>'+goalHtml+'</article>'+
       '<article class="os-panel"><div class="os-panel-head"><span>STUDY & JEE</span><a href="Study-tracker/index.html">STUDY ↗</a></div>'+studyMeta+'<div class="os-learning-stats"><div><b>'+studyAvg+'</b><small>Study depth / 5</small></div><div><b>'+(accuracy===null?'—':accuracy+'%')+'</b><small>Weighted JEE accuracy</small></div><div><b>'+jee.length+'</b><small>Practice sessions</small></div></div>'+subjectMeta+'</article>'+
