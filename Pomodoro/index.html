@@ -409,6 +409,7 @@ function onSessionEnd(completed) {
     localStorage.setItem('pomo_today', JSON.stringify(todayData));
     renderStats();
     showModal();
+    try { var reminderPrefs = JSON.parse(localStorage.getItem('lifeos_notification_settings') || '{}'); if (reminderPrefs.pomodoro !== false && 'Notification' in window && Notification.permission === 'granted') new Notification('Life OS · Focus complete', { body: 'Your focus session is complete. Take a short, refreshing break.' }); } catch (e) {}
     return;
   }
   if (mode === 'focus') {
