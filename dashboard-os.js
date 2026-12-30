@@ -11,7 +11,7 @@
     if(!Array.isArray(habits))habits=[];if(!Array.isArray(goals))goals=[];if(!Array.isArray(jee))jee=[];if(!Array.isArray(study))study=[];
     if(!log||typeof log!=='object')log={date:'',done:[]};if(!profile||typeof profile!=='object')profile={};if(!pomo||typeof pomo!=='object')pomo={date:'',count:0};
     var done=log.date===todayKey()&&Array.isArray(log.done)?log.done:[];
-    var completed=habits.filter(function(h){return h&&done.indexOf(h.id)!==-1}).length;
+    var completed=habits.filter(function(h){return h&&done.some(function(id){return String(id)===String(h.id)})}).length;
     var activeGoals=goals.filter(function(g){return g&&(!g.status||g.status==='active')});
     var attempted=jee.reduce(function(n,e){return n+(Number(e.attempted)||0)},0);
     var correct=jee.reduce(function(n,e){return n+(Number(e.correct)||0)},0);
