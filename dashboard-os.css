@@ -75,3 +75,24 @@
 
 .os-command-bottom .os-open-study{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid rgba(201,168,76,.24);border-radius:99px;background:rgba(201,168,76,.06);padding:9px 13px;color:#d8bd76;font:700 .6rem Inter;letter-spacing:.06em;text-decoration:none}
 .os-command-bottom .os-open-study:focus-visible{outline:2px solid #e7c66f;outline-offset:3px}
+
+/* Refined Command Centre action links */
+.os-panel-head a,.os-empty a,.os-command-bottom .os-open-study{
+  display:inline-flex;align-items:center;gap:5px;
+  transition:color .2s ease,transform .2s ease,background .2s ease,border-color .2s ease,text-shadow .2s ease;
+}
+.os-panel-head a{padding:7px 9px;border:1px solid transparent;border-radius:8px}
+.os-panel-head a:hover,.os-panel-head a:focus-visible{
+  color:#f0d47f;background:rgba(201,168,76,.09);
+  border-color:rgba(201,168,76,.24);transform:translateY(-2px);
+  text-shadow:0 0 12px rgba(231,198,111,.25)
+}
+.os-empty a:hover,.os-command-bottom .os-open-study:hover{
+  color:#f4d77f;transform:translateY(-2px);border-color:rgba(201,168,76,.5);
+  background:rgba(201,168,76,.12)
+}
+.os-panel-head a:active,.os-empty a:active,.os-command-bottom .os-open-study:active{transform:translateY(0) scale(.98)}
+@media(prefers-reduced-motion:reduce){
+ .os-panel-head a,.os-empty a,.os-command-bottom .os-open-study{transition:none}
+ .os-panel-head a:hover,.os-empty a:hover,.os-command-bottom .os-open-study:hover{transform:none}
+}
