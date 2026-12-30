@@ -50,7 +50,7 @@
     panel.querySelectorAll('[data-remove]').forEach(function(el){el.onclick=function(){blocks.splice(Number(el.dataset.remove),1);save();render()}});
     document.getElementById('lrEnable').onclick=function(){if(!('Notification'in window)){show('This browser does not support browser notifications.');return}Notification.requestPermission().then(function(p){show(p==='granted'?'Notifications enabled.':'Notifications are still off in browser settings.')})};
   }
-  function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(show.t);show.t=setTimeout(function(){toast.classList.remove('show')},6500);if('Notification'in window&&Notification.permission==='granted'&&!quietNow())try{new Notification('Life OS',{body:msg,icon:'./icon-192.png'})}catch(e){}}
+  function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(show.t);show.t=setTimeout(function(){toast.classList.remove('show')},6500);if('Notification'in window&&Notification.permission==='granted'&&!quietNow())try{new Notification('Life OS',{body:msg,icon:'/life-os/icon-192.png'})}catch(e){}}
   function quietNow(){var d=new Date(),now=d.getHours()*60+d.getMinutes();function mins(s){var a=s.split(':');return Number(a[0])*60+Number(a[1])}var a=mins(settings.quietStart),b=mins(settings.quietEnd);return a===b?false:(a<b?now>=a&&now<b:now>=a||now<b)}
   var fired=read('lifeos_notification_fired',{});
   if(!fired||typeof fired!=='object'||Array.isArray(fired))fired={};
