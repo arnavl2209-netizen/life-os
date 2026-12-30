@@ -52,16 +52,16 @@
   }
   function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(show.t);show.t=setTimeout(function(){toast.classList.remove('show')},6500);if('Notification'in window&&Notification.permission==='granted'&&!quietNow())try{new Notification('Life OS',{body:msg,icon:'./icon-192.png'})}catch(e){}}
   function quietNow(){var d=new Date(),now=d.getHours()*60+d.getMinutes();function mins(s){var a=s.split(':');return Number(a[0])*60+Number(a[1])}var a=mins(settings.quietStart),b=mins(settings.quietEnd);return a===b?false:(a<b?now>=a&&now<b:now>=a||now<b)}
-  var fired={};
+  var fired=read('lifeos_notification_fired',{});\n  if(!fired||typeof fired!=='object'||Array.isArray(fired))fired={};\n  function mark(key){fired[key]=1;try{localStorage.setItem('lifeos_notification_fired',JSON.stringify(fired))}catch(e){}}
   function check(){
     var d=new Date(),today=d.toDateString(),now=d.getHours()*60+d.getMinutes();
     if(quietNow())return;
-    if(settings.study)blocks.forEach(function(b){var x=b.time.split(':');var target=Number(x[0])*60+Number(x[1])-Number(settings.lead);var key=today+'|'+b.name+'|'+b.time;if(now===target&&!fired[key]){fired[key]=1;show('Your '+b.name+' block starts in '+settings.lead+' minutes. Ready when you are?')}})
-    if(settings.habits&&now===18*60&&!fired[today+'|habit']){fired[today+'|habit']=1;show('A gentle reminder to check in with your habits today.')};
-    if(settings.weekly&&d.getDay()===0&&now===18*60&&!fired[today+'|weekly']){fired[today+'|weekly']=1;show('Your weekly review is ready. Take a moment to reflect on your progress.')};
-    if(settings.motivation&&now===9*60&&!fired[today+'|motivation']){fired[today+'|motivation']=1;show('Small steps add up. Choose one thing that matters today.')};
+    if(settings.study)blocks.forEach(function(b){var x=b.time.split(':');var target=Number(x[0])*60+Number(x[1])-Number(settings.lead);var key=today+'|block|'+b.name+'|'+b.time;if(now>=target&&now-target<=5&&!fired[key]){mark(key);show('Your '+b.name+' block starts in '+settings.lead+' minutes. Ready when you are?')}})
+    if(settings.habits&&now>=18*60&&now<18*60+30&&!fired[today+'|habit']){mark(today+'|habit');show('A gentle reminder to check in with your habits today.')};
+    if(settings.weekly&&d.getDay()===0&&now>=18*60&&now<18*60+30&&!fired[today+'|weekly']){mark(today+'|weekly');show('Your weekly review is ready. Take a moment to reflect on your progress.')};
+    if(settings.motivation&&now>=9*60&&now<9*60+30&&!fired[today+'|motivation']){mark(today+'|motivation');show('Small steps add up. Choose one thing that matters today.')};
   }
   bell.onclick=function(){panel.classList.toggle('open');if(panel.classList.contains('open'))render()};
   document.addEventListener('click',function(e){if(!panel.contains(e.target)&&e.target!==bell)panel.classList.remove('open')});
-  render();setInterval(check,15000);check();
+  render();setInterval(check,15000);check();\n  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});\n  window.addEventListener('pageshow',check);
 })();
