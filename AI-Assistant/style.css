@@ -84,3 +84,9 @@ button,textarea{font:inherit}
 .message-body code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;color:#f0d58a;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.13);padding:.12em .35em;border-radius:5px}
 .message-body pre{margin:.8em 0;padding:13px 15px;overflow-x:auto;border:1px solid rgba(201,168,76,.16);border-radius:9px;background:#090909;white-space:pre}
 .message-body pre code{padding:0;border:0;background:none;color:#d9d5ca;font-size:.88em}
+
+
+/* MathJax equation layout */
+.message-body mjx-container{color:inherit;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.12em 0}
+.message-body mjx-container[display="true"]{margin:.9em 0!important;padding:.65em .4em;border:1px solid rgba(201,168,76,.12);border-radius:8px;background:rgba(201,168,76,.035)}
+.message-body mjx-container[jax="CHTML"]{font-size:1.02em}
