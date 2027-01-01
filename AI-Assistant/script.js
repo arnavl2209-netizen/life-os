@@ -33,6 +33,8 @@
   function renderMarkdown(target, markdown) {
     // Build a small, safe Markdown renderer without injecting raw HTML.
     var normalized = String(markdown || '').replace(/\r\n?/g, '\n');
+    // Some API responses double-escape MathJax delimiters; reduce only delimiter escapes.
+    normalized = normalized.replace(/\\\\([()[\]])/g, '\\$1');
     // Canonicalize every common model math format to MathJax's explicit delimiters.
     normalized = normalized.replace(/\$\$([\s\S]*?)\$\$/g, function (_, math) { return '\\[' + math.trim() + '\\]'; });
     normalized = normalized.replace(/\\\[([\s\S]*?)\\\]/g, function (_, math) { return '\\[' + math.trim() + '\\]'; });
