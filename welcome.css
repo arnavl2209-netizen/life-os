@@ -129,3 +129,46 @@ body.welcome-active #lumaPanel{display:none!important}
 .welcome-counter{justify-self:center;text-align:center}
 .welcome-skip{justify-self:end;white-space:nowrap;position:relative;z-index:3}
 @media(max-width:600px){.welcome-top{grid-template-columns:1fr auto;gap:10px}.welcome-counter{justify-self:end}.welcome-skip{grid-column:2;grid-row:1}}
+
+
+/* Mobile refinement: keep onboarding content compact, balanced and clear. */
+@media(max-width:600px){
+  .welcome-shell{
+    min-height:100svh;
+    padding: max(16px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom));
+  }
+  .welcome-top{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .welcome-brand{font-size:.66rem}
+  .welcome-counter{font-size:.58rem;letter-spacing:.1em}
+  .welcome-skip{padding:9px 12px;font-size:.68rem}
+  .welcome-scene{
+    min-height:0;
+    flex:1;
+    width:100%;
+    padding:26px 0;
+  }
+  .welcome-kicker{margin-bottom:16px;font-size:.58rem;letter-spacing:.2em}
+  .welcome-title{font-size:clamp(2.15rem,9.5vw,3.4rem);line-height:1.02}
+  .welcome-copy{font-size:.9rem;line-height:1.65;margin-top:16px;padding:0 4px}
+  .welcome-toolgrid{margin-top:20px}
+  .welcome-choices{margin-top:20px}
+  .welcome-enter{margin-top:18px}
+  .welcome-origin{padding:4px 0}
+  .welcome-origin-path{grid-template-columns:1fr;max-width:420px}
+  .welcome-origin-path>div{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center}
+  .welcome-origin-path small{grid-column:2}
+  .welcome-origin-reveal{margin-top:14px}
+  .welcome-setup{padding:4px 0}
+  .setup-chips{margin-top:16px}
+  .setup-label{margin-top:16px}
+  .setup-actions{margin-top:18px}
+}
+@media(max-height:700px) and (max-width:600px){
+  .welcome-shell{padding-top:10px;padding-bottom:10px}
+  .welcome-scene{padding:14px 0}
+  .welcome-launch-mark{font-size:clamp(3.8rem,18vw,5.8rem);margin:16px 0 6px}
+  .welcome-launch-line{margin:16px 0}
+  .welcome-launch-foot{margin-top:20px}
+  .welcome-origin-path{margin-top:14px}
+  .welcome-origin-reveal{margin-top:10px}
+}
