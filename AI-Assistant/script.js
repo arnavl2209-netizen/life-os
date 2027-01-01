@@ -154,10 +154,12 @@
     }
 
     row.append(avatar, body);
-    if (role === 'assistant' && window.MathJax && window.MathJax.typesetPromise) {
-      window.MathJax.typesetPromise([body]).catch(function (error) { console.warn('MathJax rendering issue:', error); });
-    }
     messagesEl.appendChild(row);
+    if (role === 'assistant' && window.MathJax && window.MathJax.startup) {
+      window.MathJax.startup.promise.then(function () {
+        return window.MathJax.typesetPromise([body]);
+      }).catch(function (error) { console.warn('MathJax rendering issue:', error); });
+    }
     row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
