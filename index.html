@@ -710,6 +710,16 @@
     }
 
 
+    /* Categorised tool library */
+    .tool-category { margin: 34px 0 52px; }
+    .category-heading { display:flex; align-items:flex-start; gap:15px; margin:0 0 19px; }
+    .category-number { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border:1px solid rgba(201,168,76,.28); border-radius:12px; background:rgba(201,168,76,.07); color:#d9bb65; font-size:.7rem; font-weight:800; letter-spacing:.04em; }
+    .category-heading h3 { color:#eeeae0; font-size:clamp(1.08rem,2.4vw,1.3rem); letter-spacing:-.025em; margin:1px 0 5px; }
+    .category-heading p { color:#858991; font-size:.8rem; line-height:1.6; max-width:560px; }
+    .tool-category .grid { margin-top:0; }
+    .tool-category .card { min-height:166px; }
+    @media(max-width:700px) { .tool-category { margin:29px 0 42px; } .category-heading { gap:12px; margin-bottom:15px; } .category-number { flex-basis:34px; width:34px; height:34px; border-radius:10px; } .tool-category .card { min-height:145px; } }
+
     /* Homepage layout v2 — stronger hero and roomier feature cards. */
     .hero {
       display:grid;
@@ -829,7 +839,7 @@
 </button>
 <div class="luma-panel" id="lumaPanel" role="region" aria-label="LUMA guide">
   <div class="luma-panel-head"><span class="luma-orb small" aria-hidden="true"><span class="luma-core"></span></span><strong>LUMA · Life OS Guide</strong></div>
-  <p id="lumaPanelText">Need a hand? I can show you around the eight tools and explain how to get started.</p>
+  <p id="lumaPanelText">Need a hand? I can show you around the nine tools and explain how to get started.</p>
   <button id="lumaReplay" type="button">Start interactive tour</button>
 </div>
 
@@ -893,7 +903,7 @@
   </div>
 
   <div class="stats-bar" id="statsBar">
-    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Useful tools</div></div>
+    <div class="stat"><div class="stat-num">9</div><div class="stat-label">Useful tools</div></div>
     <div class="stat"><div class="stat-num">1</div><div class="stat-label">Workspace</div></div>
     <div class="stat"><div class="stat-num">Free</div><div class="stat-label">To get started</div></div>
   </div>
@@ -910,10 +920,12 @@
   </section>
 
   <div class="section-head" id="tools">
-    <div><div class="section-kicker">Inside Life OS</div><h2 class="section-heading">Eight tools. One AI assistant.</h2></div>
-    <p class="section-copy">Use the tools to track your progress, and ask your AI learning companion when you need guidance.</p>
+    <div><div class="section-kicker">Inside Life OS</div><h2 class="section-heading">Nine tools. Five clear categories.</h2></div>
+    <p class="section-copy">Explore by what you want to work on: learning, focus, personal growth, insights or finance.</p>
   </div>
-  <div class="grid">
+  <section class="tool-category" aria-labelledby="category-learning">
+    <div class="category-heading"><span class="category-number">01</span><div><h3 id="category-learning">Learning & Academics</h3><p>Understand concepts, practise actively and strengthen your JEE preparation.</p></div></div>
+    <div class="grid">
     <a href="Study-tracker/index.html" class="card" id="card0">
       <div class="card-icon icon-study">📚</div>
       <div class="card-body">
@@ -924,61 +936,11 @@
       <div class="card-arrow">→</div>
     </a>
 
-    <a href="Journal-tracker/index.html" class="card" id="card1">
-      <div class="card-icon icon-journal">📓</div>
-      <div class="card-body">
-        <div class="card-title">Decision Journal</div>
-        <div class="card-desc">Log one decision daily — decision, reasoning, change.</div>
-        <span class="tag">✅ Live</span>
-      </div>
-      <div class="card-arrow">→</div>
-    </a>
-
     <a href="JEE-tracker/index.html" class="card" id="card2">
       <div class="card-icon icon-jee">📊</div>
       <div class="card-body">
         <div class="card-title">JEE Progress Tracker</div>
         <div class="card-desc">Track accuracy and weak areas across all subjects.</div>
-        <span class="tag">✅ Live</span>
-      </div>
-      <div class="card-arrow">→</div>
-    </a>
-
-    <a href="Habit-Tracker/index.html" class="card" id="card3">
-      <div class="card-icon icon-habit">🔥</div>
-      <div class="card-body">
-        <div class="card-title">Habit Tracker</div>
-        <div class="card-desc">Build daily streaks. Track consistency not perfection.</div>
-        <span class="tag">✅ Live</span>
-      </div>
-      <div class="card-arrow">→</div>
-    </a>
-
-    <a href="Analytics/index.html" class="card" id="card4">
-      <div class="card-icon icon-analytics">📈</div>
-      <div class="card-body">
-        <div class="card-title">Analytics Dashboard</div>
-        <div class="card-desc">Visualize study depth, JEE accuracy and habit streaks.</div>
-        <span class="tag">✅ Live</span>
-      </div>
-      <div class="card-arrow">→</div>
-    </a>
-
-    <a href="Pomodoro/index.html" class="card" id="card5">
-      <div class="card-icon icon-pomodoro">⏱</div>
-      <div class="card-body">
-        <div class="card-title">Pomodoro Timer</div>
-        <div class="card-desc">25/5 focus sessions with JEE session logging.</div>
-        <span class="tag">✅ Live</span>
-      </div>
-      <div class="card-arrow">→</div>
-    </a>
-
-    <a href="Expense-Tracker/index.html" class="card" id="card6">
-      <div class="card-icon icon-expense">💸</div>
-      <div class="card-body">
-        <div class="card-title">Expense Tracker</div>
-        <div class="card-desc">Track spending in ₹ or $. Budget, savings goal and breakdown.</div>
         <span class="tag">✅ Live</span>
       </div>
       <div class="card-arrow">→</div>
@@ -1003,7 +965,78 @@
       </div>
       <div class="card-arrow">→</div>
     </a>
-  </div>
+    </div>
+  </section>
+
+  <section class="tool-category" aria-labelledby="category-focus">
+    <div class="category-heading"><span class="category-number">02</span><div><h3 id="category-focus">Focus & Productivity</h3><p>Create space for focused work and make each session count.</p></div></div>
+    <div class="grid">
+    <a href="Pomodoro/index.html" class="card" id="card5">
+      <div class="card-icon icon-pomodoro">⏱</div>
+      <div class="card-body">
+        <div class="card-title">Pomodoro Timer</div>
+        <div class="card-desc">25/5 focus sessions with JEE session logging.</div>
+        <span class="tag">✅ Live</span>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+    </div>
+  </section>
+
+  <section class="tool-category" aria-labelledby="category-growth">
+    <div class="category-heading"><span class="category-number">03</span><div><h3 id="category-growth">Personal Growth</h3><p>Build consistent habits and make thoughtful decisions.</p></div></div>
+    <div class="grid">
+    <a href="Habit-Tracker/index.html" class="card" id="card3">
+      <div class="card-icon icon-habit">🔥</div>
+      <div class="card-body">
+        <div class="card-title">Habit Tracker</div>
+        <div class="card-desc">Build daily streaks. Track consistency not perfection.</div>
+        <span class="tag">✅ Live</span>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a href="Journal-tracker/index.html" class="card" id="card1">
+      <div class="card-icon icon-journal">📓</div>
+      <div class="card-body">
+        <div class="card-title">Decision Journal</div>
+        <div class="card-desc">Log one decision daily — decision, reasoning, change.</div>
+        <span class="tag">✅ Live</span>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+    </div>
+  </section>
+
+  <section class="tool-category" aria-labelledby="category-insights">
+    <div class="category-heading"><span class="category-number">04</span><div><h3 id="category-insights">Insights & Analytics</h3><p>Turn your activity into useful patterns you can learn from.</p></div></div>
+    <div class="grid">
+    <a href="Analytics/index.html" class="card" id="card4">
+      <div class="card-icon icon-analytics">📈</div>
+      <div class="card-body">
+        <div class="card-title">Analytics Dashboard</div>
+        <div class="card-desc">Visualize study depth, JEE accuracy and habit streaks.</div>
+        <span class="tag">✅ Live</span>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+    </div>
+  </section>
+
+  <section class="tool-category" aria-labelledby="category-finance">
+    <div class="category-heading"><span class="category-number">05</span><div><h3 id="category-finance">Finance & Management</h3><p>Keep track of spending, budgets and savings goals.</p></div></div>
+    <div class="grid">
+    <a href="Expense-Tracker/index.html" class="card" id="card6">
+      <div class="card-icon icon-expense">💸</div>
+      <div class="card-body">
+        <div class="card-title">Expense Tracker</div>
+        <div class="card-desc">Track spending in ₹ or $. Budget, savings goal and breakdown.</div>
+        <span class="tag">✅ Live</span>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+    </div>
+  </section>
 
 <style>.home-focus-audio{max-width:1100px;margin:26px auto 40px;padding:22px;border:1px solid rgba(201,168,76,.2);border-radius:18px;background:linear-gradient(130deg,rgba(201,168,76,.07),rgba(255,255,255,.018));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.home-focus-audio h2{font-size:1.35rem;color:#f3e7c8;margin:5px 0}.home-focus-audio p{color:#888;font-size:.82rem}.home-focus-audio>a{color:#c9a84c;text-decoration:none;font-size:.82rem;font-weight:700}.home-focus-audio .audio-choice{border:1px solid rgba(201,168,76,.35);background:#101010;color:#c9a84c;border-radius:20px;padding:9px 13px;cursor:pointer}.home-focus-audio .audio-choice[aria-pressed=true]{background:#c9a84c;color:#080808}@media(max-width:600px){.home-focus-audio{margin:20px 14px}}</style><section class="home-focus-audio" aria-label="Focus audio"><div><span class="section-kicker">SET THE ATMOSPHERE</span><h2>Find your focus rhythm.</h2><p>Original ambient sounds for quieter, more intentional work.</p></div><div class="audio-options" data-focus-audio-options></div><a href="Pomodoro/index.html">Open Focus Promise timer →</a></section>
 <section class="section" id="how-it-works">
@@ -1197,7 +1230,7 @@ if ('serviceWorker' in navigator) {
   var modal=document.getElementById('lumaModal'), step=0, demoCount=0;
   var titles=[
     ['Meet LUMA','Hi, I’m LUMA. I’ll help you discover Life OS and find the tools that fit your routine.'],
-    ['Your workspace','Life OS brings eight practical tools together. Start with one; add others only when they help.'],
+    ['Your workspace','Life OS brings nine practical tools together. Start with one; add others only when they help.'],
     ['Try a study session','Here is a safe sample interaction. It changes only this demo, not your real study records.'],
     ['Understand your progress','The dashboard and analytics help you review patterns. These numbers are fictional examples.'],
     ['Make it yours','That’s the tour. Open any tool and start building a workflow that works for you.']
