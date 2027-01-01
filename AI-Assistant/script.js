@@ -61,7 +61,7 @@
 
     function inlineMarkdown(value) {
       var fragment = document.createDocumentFragment();
-      var pattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|\x60[^\x60]+\x60)/g;
+      var pattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|\x60[^\x60]+\x60)/g;
       var last = 0;
       var match;
       while ((match = pattern.exec(value))) {
@@ -71,7 +71,7 @@
         if (token.slice(0, 2) === '**' || token.slice(0, 2) === '__') {
           node = document.createElement('strong');
           node.textContent = token.slice(2, -2);
-        } else if (token.charAt(0) === '*' || token.charAt(0) === '_') {
+        } else if (token.charAt(0) === '*') {
           node = document.createElement('em');
           node.textContent = token.slice(1, -1);
         } else {
