@@ -29,6 +29,9 @@
   var bell=document.createElement('button');bell.id='lifeosReminderBell';bell.type='button';bell.setAttribute('aria-label','Open reminders');bell.textContent='♧';
   var panel=document.createElement('section');panel.id='lifeosReminderPanel';panel.setAttribute('aria-label','Reminder settings');
   var toast=document.createElement('div');toast.id='lifeosToast';document.body.append(bell,panel,toast);
+  function syncWelcomeVisibility(){var active=document.body.classList.contains('welcome-active');[bell,panel].forEach(function(el){if(active){el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');el.style.setProperty('pointer-events','none','important')}else{el.style.removeProperty('display');el.style.removeProperty('visibility');el.style.removeProperty('pointer-events')}})}
+  syncWelcomeVisibility();
+  if(window.MutationObserver){new MutationObserver(syncWelcomeVisibility).observe(document.body,{attributes:true,attributeFilter:['class']});}
   function escape(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function row(key,title,desc){return '<div class="lr-row"><label>'+title+'<small>'+desc+'</small></label><input type="checkbox" data-setting="'+key+'" '+(settings[key]?'checked':'')+'></div>'}
   function render(){
