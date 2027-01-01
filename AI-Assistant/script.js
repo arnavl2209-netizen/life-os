@@ -134,7 +134,8 @@
 
     var body = document.createElement('div');
     body.className = 'message-body';
-    if (role === 'assistant') renderMarkdown(body, text);\n    else body.textContent = text;
+    if (role === 'assistant') renderMarkdown(body, text);
+    else body.textContent = text;
 
     if (Array.isArray(sources) && sources.length) {
       var sourceList = document.createElement('div');
@@ -153,6 +154,9 @@
     }
 
     row.append(avatar, body);
+    if (role === 'assistant' && window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([body]).catch(function (error) { console.warn('MathJax rendering issue:', error); });
+    }
     messagesEl.appendChild(row);
     row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
