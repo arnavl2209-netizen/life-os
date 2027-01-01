@@ -98,6 +98,8 @@
     root=document.createElement('section');root.id='welcome-experience';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Welcome to Life OS');
     root.innerHTML='<div class="welcome-grain"></div><div class="welcome-shell"><header class="welcome-top"><div class="welcome-brand">LIFE <span>OS</span></div><div class="welcome-counter">A SYSTEM FOR YOUR NEXT CHAPTER</div><button class="welcome-skip" type="button">Skip intro ↗</button></header><main class="welcome-scene entering" aria-live="polite"></main><footer class="welcome-bottom"><div class="welcome-timeline"><i></i><i></i><i></i><i></i><i></i></div><button class="welcome-next" type="button">NEXT&nbsp; →</button></footer></div>';
     document.body.classList.add('welcome-active');
+    /* Defensive mobile fix: hide reminder controls directly as well as via CSS. */
+    ['lifeosReminderBell','lifeosReminderPanel'].forEach(function(id){var el=document.getElementById(id);if(el){el.dataset.welcomePreviousDisplay=el.style.display||'';el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}});
     document.body.appendChild(root);
     root.querySelector('.welcome-skip').addEventListener('click',finish);
     root.querySelector('.welcome-next').addEventListener('click',next);
@@ -128,7 +130,7 @@
     if(!root)return;clearTimer();markSeen();
     try{sessionStorage.setItem('lifeos_welcome_start',selected)}catch(e){}
     root.classList.add('leaving');
-    setTimeout(function(){if(root&&root.parentNode)root.parentNode.removeChild(root);root=null;document.body.classList.remove('welcome-active')},reduced?0:820);
+    setTimeout(function(){if(root&&root.parentNode)root.parentNode.removeChild(root);root=null;document.body.classList.remove('welcome-active');['lifeosReminderBell','lifeosReminderPanel'].forEach(function(id){var el=document.getElementById(id);if(el){el.style.removeProperty('display');el.style.removeProperty('visibility');delete el.dataset.welcomePreviousDisplay;}})},reduced?0:820);
   }
   function start(){step=0;build()}
   document.addEventListener('DOMContentLoaded',function(){
