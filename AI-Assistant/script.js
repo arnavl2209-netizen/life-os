@@ -32,7 +32,11 @@
 
   function renderMarkdown(target, markdown) {
     // Build a small, safe Markdown renderer without injecting raw HTML.
-    var lines = String(markdown || '').replace(/\r\n?/g, '\n').split('\n');
+    var normalized = String(markdown || '').replace(/\r\n?/g, '\n');
+    // Normalize display and inline LaTeX delimiters for consistent MathJax parsing.
+    normalized = normalized.replace(/\\\[([\s\S]*?)\\\]/g, function (_, math) { return '$$' + math + '$$'; });
+    normalized = normalized.replace(/\\\(([\s\S]*?)\\\)/g, function (_, math) { return '$' + math + '$'; });
+    var lines = normalized.split('\n');
     var list = null;
     var code = null;
     var paragraph = [];
