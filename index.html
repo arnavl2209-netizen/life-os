@@ -1324,6 +1324,46 @@ window.addEventListener('pageshow', function(event) {
       }
     }
   </style>
+  <style id="lifeos-floating-control-fix">
+    /* Never show workspace floaters above the full-screen welcome experience. */
+    body.welcome-active #lumaLauncher,
+    body.welcome-active #lumaPanel,
+    body.welcome-active .luma-launcher,
+    body.welcome-active .luma-panel,
+    body.welcome-active .luma-modal,
+    body.welcome-active [data-floating-action],
+    body.welcome-active .floating-action,
+    body.welcome-active .floating-button,
+    body.welcome-active .fab {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    /* Keep the fixed LUMA launcher clear of the last homepage content. */
+    @media (max-width: 650px) {
+      #mainContent.container {
+        padding-bottom: calc(132px + env(safe-area-inset-bottom));
+      }
+      #lumaLauncher {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        z-index: 60;
+      }
+      #lumaPanel {
+        right: 14px;
+        bottom: calc(76px + env(safe-area-inset-bottom));
+        max-height: min(62svh, 480px);
+        overflow-y: auto;
+        z-index: 61;
+      }
+    }
+
+    /* On larger screens, retain a clear buffer below the final section too. */
+    @media (min-width: 651px) {
+      #mainContent.container { padding-bottom: 112px; }
+    }
+  </style>
   <script src="focus-audio.js"></script>
   <script src="motion.js"></script>
   <script src="welcome.js"></script>
