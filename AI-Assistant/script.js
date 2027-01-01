@@ -30,6 +30,100 @@
     setStatus(false, 'Backend not connected');
   }
 
+  function renderMarkdown(target, markdown) {
+    // Build a small, safe Markdown renderer without injecting raw HTML.
+    var lines = String(markdown || '').replace(/\r\n?/g, '\n').split('\n');
+    var list = null;
+    var code = null;
+    var paragraph = [];
+
+    function flushParagraph() {
+      if (!paragraph.length) return;
+      var p = document.createElement('p');
+      p.appendChild(inlineMarkdown(paragraph.join(' ')));
+      target.appendChild(p);
+      paragraph = [];
+    }
+
+    function closeList() {
+      if (list) { list = null; }
+    }
+
+    function inlineMarkdown(value) {
+      var fragment = document.createDocumentFragment();
+      var pattern = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|\x60[^\x60]+\x60)/g;
+      var last = 0;
+      var match;
+      while ((match = pattern.exec(value))) {
+        if (match.index > last) fragment.appendChild(document.createTextNode(value.slice(last, match.index)));
+        var token = match[0];
+        var node;
+        if (token.slice(0, 2) === '**' || token.slice(0, 2) === '__') {
+          node = document.createElement('strong');
+          node.textContent = token.slice(2, -2);
+        } else if (token.charAt(0) === '*' || token.charAt(0) === '_') {
+          node = document.createElement('em');
+          node.textContent = token.slice(1, -1);
+        } else {
+          node = document.createElement('code');
+          node.textContent = token.slice(1, -1);
+        }
+        fragment.appendChild(node);
+        last = pattern.lastIndex;
+      }
+      if (last < value.length) fragment.appendChild(document.createTextNode(value.slice(last)));
+      return fragment;
+    }
+
+    lines.forEach(function (line) {
+      if (line.trim().slice(0, 3) === '```') {
+        flushParagraph(); closeList();
+        if (!code) {
+          code = document.createElement('pre');
+          var codeNode = document.createElement('code');
+          code.appendChild(codeNode);
+          code._codeNode = codeNode;
+        } else {
+          target.appendChild(code);
+          code = null;
+        }
+        return;
+      }
+      if (code) {
+        code._codeNode.textContent += (code._codeNode.textContent ? '\n' : '') + line;
+        return;
+      }
+      if (!line.trim()) { flushParagraph(); closeList(); return; }
+      var heading = line.match(/^(#{1,3})\s+(.+)$/);
+      if (heading) {
+        flushParagraph(); closeList();
+        var h = document.createElement('h' + heading[1].length);
+        h.appendChild(inlineMarkdown(heading[2]));
+        target.appendChild(h);
+        return;
+      }
+      var bullet = line.match(/^\s*[-*+]\s+(.+)$/);
+      var numbered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+      if (bullet || numbered) {
+        flushParagraph();
+        var tag = bullet ? 'ul' : 'ol';
+        if (!list || list.tagName.toLowerCase() !== tag) {
+          closeList();
+          list = document.createElement(tag);
+          target.appendChild(list);
+        }
+        var li = document.createElement('li');
+        li.appendChild(inlineMarkdown((bullet || numbered)[1]));
+        list.appendChild(li);
+        return;
+      }
+      closeList();
+      paragraph.push(line.trim());
+    });
+    flushParagraph();
+    if (code) target.appendChild(code);
+  }
+
   function addMessage(role, text, sources) {
     var row = document.createElement('article');
     row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
@@ -40,7 +134,7 @@
 
     var body = document.createElement('div');
     body.className = 'message-body';
-    body.textContent = text;
+    if (role === 'assistant') renderMarkdown(body, text);\n    else body.textContent = text;
 
     if (Array.isArray(sources) && sources.length) {
       var sourceList = document.createElement('div');
