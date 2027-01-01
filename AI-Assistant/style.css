@@ -70,3 +70,17 @@ button,textarea{font:inherit}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 .welcome-card[hidden]{display:none!important}
+
+
+/* Formatted assistant responses */
+.message-body p{margin:0 0 .85em;white-space:normal}
+.message-body p:last-child{margin-bottom:0}
+.message-body h1,.message-body h2,.message-body h3{color:#f2dfad;line-height:1.35;margin:1.15em 0 .55em;letter-spacing:-.02em}
+.message-body h1{font-size:1.18rem}.message-body h2{font-size:1.06rem}.message-body h3{font-size:.94rem}
+.message-body ul,.message-body ol{margin:.45em 0 .9em;padding-left:1.5em;white-space:normal}
+.message-body li{padding-left:.2em;margin:.28em 0}
+.message-body strong{color:#f5e4b8;font-weight:750}
+.message-body em{color:#e3d6b5}
+.message-body code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;color:#f0d58a;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.13);padding:.12em .35em;border-radius:5px}
+.message-body pre{margin:.8em 0;padding:13px 15px;overflow-x:auto;border:1px solid rgba(201,168,76,.16);border-radius:9px;background:#090909;white-space:pre}
+.message-body pre code{padding:0;border:0;background:none;color:#d9d5ca;font-size:.88em}
