@@ -120,7 +120,7 @@
       root.querySelector('.welcome-next').textContent='PERSONALISE  →';
       root.querySelector('.welcome-next').style.display='none';
     } else if(!reduced) {
-      timer=setTimeout(next,step===0?8000:(step===2?12000:6000));
+      timer=setTimeout(next,step===0?6500:(step===2?9500:5500));
     }
   }
   function next(){if(!root)return;clearTimer();if(step<4){step++;render()}else finish()}
