@@ -38,6 +38,8 @@
     // Canonicalize every common model math format to MathJax's explicit delimiters.
     normalized = normalized.replace(/\$\$([\s\S]*?)\$\$/g, function (_, math) { return '\\[' + math.trim() + '\\]'; });
     normalized = normalized.replace(/\\\[([\s\S]*?)\\\]/g, function (_, math) { return '\\[' + math.trim() + '\\]'; });
+    // Collapse doubled LaTeX command escapes inside display math too (for example, \\\\boxed -> \\boxed).
+    normalized = normalized.replace(/\\\\\[([\s\S]*?)\\\\\]/g, function (_, math) { return '\\\\[' + math.replace(/\\\\\\\\/g, '\\\\').trim() + '\\\\]'; });
     normalized = normalized.replace(/\\\(([\s\S]*?)\\\)/g, function (_, math) { return '\\(' + math.trim() + '\\)'; });
     normalized = normalized.replace(/(^|[^$])\$([^$\n]+)\$(?!\$)/g, function (_, before, math) { return before + '\\(' + math.trim() + '\\)'; });
     var lines = normalized.split('\n');
