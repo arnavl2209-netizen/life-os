@@ -10,6 +10,7 @@
   if(!Array.isArray(blocks))blocks=[];
   var style=document.createElement('style');
   style.textContent=`
+  body.welcome-active #lifeosReminderBell,body.welcome-active #lifeosReminderPanel{display:none!important;visibility:hidden!important;pointer-events:none!important}
   #lifeosReminderBell{position:fixed;right:24px;top:22px;z-index:9998;width:52px;height:52px;border-radius:50%;border:1px solid rgba(201,168,76,.55);background:#171510;color:#e8c96a;font-size:21px;box-shadow:0 8px 30px #0008;cursor:pointer}
   #lifeosReminderPanel{position:fixed;right:22px;top:84px;z-index:9999;width:min(370px,calc(100vw - 28px));max-height:min(76vh,680px);overflow:auto;padding:20px;border:1px solid rgba(201,168,76,.25);border-radius:18px;background:#111;color:#eee;box-shadow:0 18px 55px #000b;display:none;font:14px/1.5 system-ui,sans-serif}
   #lifeosReminderPanel.open{display:block}#lifeosReminderPanel h2{font-size:19px;color:#e8c96a;margin:0 0 4px}#lifeosReminderPanel p{color:#999;font-size:12px;margin:0 0 14px}
