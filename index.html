@@ -1295,6 +1295,35 @@ window.addEventListener('pageshow', function(event) {
   }
 });
 </script>
+  <style>
+    /* Mobile home polish: reserve space for the fixed LUMA launcher. */
+    @media (max-width:650px) {
+      .container { padding-bottom: max(104px, calc(88px + env(safe-area-inset-bottom))); }
+      .section { margin: 48px 0; }
+      .dashboard { padding: 16px; border-radius: 16px; }
+      .dash-stats { gap: 7px; }
+      .dash-stat { padding: 11px 6px; }
+      .dash-stat-num { font-size: 1.25rem; }
+      .dash-stat-label { font-size: .6rem; letter-spacing: .02em; }
+      .card { gap: 12px; padding: 15px 14px; }
+      .card-desc { font-size: .76rem; line-height: 1.55; }
+      .luma-launcher {
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        padding: 7px 11px 7px 7px;
+        z-index: 60;
+      }
+      .luma-launcher .luma-orb { --orb-size: 38px; }
+      .luma-launcher span { font-size: .72rem; }
+      .luma-panel {
+        right: 12px;
+        bottom: calc(68px + env(safe-area-inset-bottom));
+        max-height: min(65svh, 520px);
+        overflow-y: auto;
+        z-index: 61;
+      }
+    }
+  </style>
   <script src="focus-audio.js"></script>
   <script src="motion.js"></script>
   <script src="welcome.js"></script>
