@@ -1,4 +1,4 @@
-var CACHE = 'lifeos-v43';
+var CACHE = 'lifeos-v44';
 var BASE = '/life-os/';
 var FOLDERS = [
   'Study-tracker', 'Journal-tracker', 'JEE-tracker', 'Habit-Tracker',
