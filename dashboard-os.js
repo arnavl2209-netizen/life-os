@@ -34,13 +34,16 @@
     var lastStudy=study.length?study[study.length-1]:null;
     if(lastStudy){var depth=(Number(lastStudy.explain||0)+Number(lastStudy.logic||0)+Number(lastStudy.apply||0))/3;if(depth<3.5)insights.push('<div class="os-insight-row"><span>STUDY REFLECTION</span><b>Revisit '+esc(lastStudy.topic||'your latest topic')+'</b><small>Latest understanding score · '+depth.toFixed(1)+'/5</small></div>')}
     if(!insights.length)insights.push('<div class="os-insight-row"><span>YOUR INSIGHTS</span><b>Patterns appear as you use Life OS.</b><small>Log study sessions or practice results to see useful signals here.</small></div>');
+    /* Bring the onboarding-recommended tool to the first position without changing its category. */
+    var priorityId=read('lifeos_priority_tool','');
+    if(priorityId){var priorityCard=document.getElementById(priorityId),category=priorityCard&&priorityCard.closest('.tool-category'),grid=priorityCard&&priorityCard.parentElement;if(priorityCard&&category&&grid){priorityCard.classList.add('is-priority-tool');grid.insertBefore(priorityCard,grid.firstElementChild);}}
     var area=document.getElementById('osCommandCentre');
     if(!area){area=document.createElement('section');area.id='osCommandCentre';area.className='os-command-centre';root.appendChild(area)}
     var habitHtml=habits.length?habits.slice(0,6).map(function(h){if(!h)return '';var isDone=done.indexOf(h.id)!==-1;return '<div class="os-habit-row"><span class="os-status '+(isDone?'done':'')+'">'+(isDone?'✓':'•')+'</span><span>'+esc(h.name||'Untitled habit')+'</span><small>'+(isDone?'DONE':'UP NEXT')+'</small></div>'}).join(''):empty('No habits yet','Choose suggested habits or add your own.','Habit-Tracker/index.html','Open Habit Tracker');
     var goalHtml=activeGoals.length?activeGoals.slice(0,4).map(function(g){return '<div class="os-goal-row"><span class="os-goal-mark">✦</span><span>'+esc(g.title||g.name||'Untitled goal')+'</span><small>ACTIVE</small></div>'}).join(''):empty('No active goals','Add something meaningful you want to work towards.','#tools','Explore tools');
     var studyMeta=profile.exam?'<div class="os-study-exam">'+esc(profile.exam)+'</div>':'';
     var subjectMeta=subjects.length?'<div class="os-subjects">'+subjects.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':empty('Study space not configured','Choose an exam objective and subjects.','Study-tracker/index.html','Open Study Tracker');
-    var stats='<div class="os-overview-stats"><div><strong>'+completed+'/'+habits.length+'</strong><span>Habits today</span></div><div><strong>'+activeGoals.length+'</strong><span>Active goals</span></div><div><strong>'+attempted+'</strong><span>JEE questions</span></div><div><strong>'+sessions+'</strong><span>Focus sessions</span></div></div>';
+    var stats='<div class="os-overview-stats"><div><strong>'+(habits.length?completed+'/'+habits.length:'Start')+'</strong><span>Habits today</span></div><div><strong>'+(activeGoals.length||'Add one')+'</strong><span>Active goals</span></div><div><strong>'+(attempted||'Begin')+'</strong><span>JEE questions</span></div><div><strong>'+(sessions||'Start')+'</strong><span>Focus sessions</span></div></div>';
     var oldHeader=root.querySelector('.dashboard-header');if(oldHeader)oldHeader.hidden=true;
     var oldStats=root.querySelector('.dash-stats');if(oldStats)oldStats.hidden=true;
     var oldFocus=root.querySelector('.focus-section');if(oldFocus)oldFocus.hidden=true;
