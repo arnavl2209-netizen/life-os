@@ -16,7 +16,7 @@
     var attempted=jee.reduce(function(n,e){return n+(Number(e.attempted)||0)},0);
     var correct=jee.reduce(function(n,e){return n+(Number(e.correct)||0)},0);
     var accuracy=attempted?Math.round(correct/attempted*100):null;
-    var studyAvg=study.length?(study.reduce(function(n,e){return n+(Number(e.explain||0)+Number(e.logic||0)+Number(e.apply||0))/3},0)/study.length).toFixed(1):'—';
+    var studyAvg=study.length?(study.reduce(function(n,e){return n+(Number(e.explain||0)+Number(e.logic||0)+Number(e.apply||0))/3},0)/study.length).toFixed(1):'Start';
     var sessions=pomo.date===todayKey()?Number(pomo.count)||0:0;
     var subjects=Array.isArray(profile.subjects)?profile.subjects:[];
     var subjectTotals={};
@@ -52,7 +52,7 @@
       '<div class="os-command-grid"><article class="os-panel os-priority"><div class="os-panel-head"><span>✧ TODAY\'S PRIORITY</span><a href="'+priorityHref+'">'+priorityAction+'</a></div><h3>'+esc(priority)+'</h3><p>Suggested from your saved activity. You stay in control of what to do next.</p></article>'+
       '<article class="os-panel"><div class="os-panel-head"><span>DAILY HABITS</span><a href="Habit-Tracker/index.html">OPEN ↗</a></div><div class="os-panel-metric">'+completed+' <small>/ '+habits.length+' complete</small></div><div class="os-progress"><i style="width:'+(habits.length?Math.round(completed/habits.length*100):0)+'%"></i></div>'+habitHtml+'</article>'+
       '<article class="os-panel"><div class="os-panel-head"><span>ACTIVE GOALS</span><a href="#tools">EXPLORE ↗</a></div>'+goalHtml+'</article>'+
-      '<article class="os-panel"><div class="os-panel-head"><span>STUDY & JEE</span><a href="Study-tracker/index.html">STUDY ↗</a></div>'+studyMeta+'<div class="os-learning-stats"><div><b>'+studyAvg+'</b><small>Study depth / 5</small></div><div><b>'+(accuracy===null?'—':accuracy+'%')+'</b><small>Weighted JEE accuracy</small></div><div><b>'+jee.length+'</b><small>Practice sessions</small></div></div>'+subjectMeta+'</article>'+
+      '<article class="os-panel"><div class="os-panel-head"><span>STUDY & JEE</span><a href="Study-tracker/index.html">STUDY ↗</a></div>'+studyMeta+'<div class="os-learning-stats"><div><b>'+studyAvg+'</b><small>Study depth / 5</small></div><div><b>'+(accuracy===null?'Begin':accuracy+'%')+'</b><small>Weighted JEE accuracy</small></div><div><b>'+(jee.length||'Start')+'</b><small>Practice sessions</small></div></div>'+subjectMeta+'</article>'+
       '<article class="os-panel os-insights"><div class="os-panel-head"><span>PERSONALISED INSIGHTS</span><span class="os-data-note">FROM SAVED RECORDS</span></div>'+insights.join('')+'</article></div>'+
       '<div class="os-command-bottom"><span>Your records stay in this browser. Refresh after returning from a tracker to update this view.</span><span><a class="os-open-study" href="Study-tracker/index.html">OPEN STUDY TRACKER ↗</a> · <a class="os-open-study" href="Data-Vault/index.html">DATA VAULT ↗</a></span></div>';
     document.getElementById('osRefresh').addEventListener('click',render);
