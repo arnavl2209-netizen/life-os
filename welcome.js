@@ -86,6 +86,15 @@
       var goals=JSON.parse(localStorage.getItem('lifeos_goals')||'[]');if(!Array.isArray(goals))goals=[];
       setup.goals.forEach(function(name){if(!goals.some(function(g){return g.title.toLowerCase()===name.toLowerCase()}))goals.push({id:Date.now()+goals.length,title:name,createdAt:new Date().toISOString(),status:'active'})});
       localStorage.setItem('lifeos_goals',JSON.stringify(goals));
+      /* Choose a useful starting tool from the user's selected goal. */
+      var goalText=setup.goals.join(' ').toLowerCase(),target='';
+      if(/jee|exam|academic|study|school|subject|learn/.test(goalText))target=/jee|exam/.test(goalText)?'card2':'card0';
+      else if(/habit|routine|consistent|sleep|exercise|meditat/.test(goalText))target='card3';
+      else if(/read|book|revision|remember|flash/.test(goalText))target='card7';
+      else if(/skill|coding|project|build|create/.test(goalText))target='card8';
+      else if(/decision|choice|reflect/.test(goalText))target='card1';
+      else if(/money|save|budget|spend|finance/.test(goalText))target='card6';
+      if(target)localStorage.setItem('lifeos_priority_tool',target);
       var profile=JSON.parse(localStorage.getItem('lifeos_study_setup')||'{}');
       if(setup.exam)profile.exam=setup.exam;
       if(setup.subjects.length)profile.subjects=Array.from(new Set((profile.subjects||[]).concat(setup.subjects)));
